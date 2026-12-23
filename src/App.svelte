@@ -180,7 +180,12 @@
       {:else}
         <StringPicker {tuner} />
       {/if}
-      <SongPicker current={song} onselect={selectSong} />
+      <SongPicker
+        current={song}
+        onselect={selectSong}
+        onlisten={() => status === 'on' && pause()}
+        onclose={() => wanted && start({ silent: true })}
+      />
       <TuningPicker families={guitarTunings} selected={tuning.id} onselect={selectTuning} />
     </div>
   </main>

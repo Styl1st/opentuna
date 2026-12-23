@@ -23,7 +23,8 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const { request } = event
-  if (request.method !== 'GET') return
+  // Les pochettes et les extraits viennent d'autres sites : on ne les garde pas.
+  if (request.method !== 'GET' || new URL(request.url).origin !== location.origin) return
   // La page vient du réseau quand il est là, pour recevoir les mises à jour.
   event.respondWith(
     request.mode === 'navigate'

@@ -1,0 +1,49 @@
+/**
+ * Cherche l'extrait officiel de chaque morceau sur l'iTunes Store et remplit
+ * src/lib/previews.json : `npm run previews`. Supprimer une entrée pour la refaire.
+ */
+import { complete, plain, request, wait } from './lookup.ts'
+
+interface Track {
+  artistName: string
+  trackName: string
+  collectionName?: string
+  collectionId: number
+  trackId: number
+  previewUrl?: string
+}
+
+const ASSETS = 'https://audio-ssl.itunes.apple.com/itunes-assets/'
+const OTHER_VERSION = /\b(live|remix|mix|karaoke|tribute|instrumental|demo|acoustic|rehearsal|session|edit|cover)\b/i
+
+async function search(artist: string, title: string, country: string): Promise<Track | undefined> {
+  // Apple accepte environ vingt demandes par minute.
+  const [response] = await Promise.all([
+    request(
+      `https://itunes.apple.com/search?entity=song&limit=50&country=${country}&term=${encodeURIComponent(`${artist} ${title}`)}`,
+    ),
+    wait(3200),
+  ])
+  const { results } = (await response.json()) as { results: Track[] }
+  const penalty = (track: Track) =>
+    (OTHER_VERSION.test(`${track.trackName} ${track.collectionName}`.replace(title, '')) ? 2 : 0) +
+    (plain(track.trackName) === plain(title) ? 0 : 1)
+  return results
+    .filter(
+      (track) =>
+        track.previewUrl?.startsWith(ASSETS) &&
+        plain(track.artistName) === plain(artist) &&
+        plain(track.trackName).startsWith(plain(title)),
+    )
+    .sort((a, b) => penalty(a) - penalty(b))[0]
+}
+
+await complete('src/lib/previews.json', async (artist, title) => {
+  const track = (await search(artist, title, 'FR')) ?? (await search(artist, title, 'US'))
+  if (!track) return
+  console.log(`${artist}, ${title} → ${track.trackName} (${track.collectionName})`)
+  return {
+    audio: track.previewUrl!.slice(ASSETS.length),
+    track: `${track.collectionId}?i=${track.trackId}`,
+  }
+})

@@ -4,12 +4,19 @@
   interface Props {
     current: Song | null
     onselect: (song: Song) => void
+    /** Un extrait démarre : le micro doit se taire, sinon il accorderait la chanson. */
+    onlisten: () => void
+    onclose: () => void
   }
-  let { current, onselect }: Props = $props()
+  let { current, onselect, onlisten, onclose }: Props = $props()
 
   let dialog: HTMLDialogElement
   let heading: HTMLHeadingElement
   let query = $state('')
+  let audio: HTMLAudioElement
+  let playing: Song | null = $state.raw(null)
+  let failed = $state(false)
+  let previews = $state.raw<Record<string, { audio: string; track: string }>>({})
   let covers = $state.raw<Record<string, string>>({})
 
   const groups = $derived.by(() => {
@@ -20,11 +27,36 @@
     return byArtist
   })
 
+  const keyOf = (song: Song) => `${song.artist}, ${song.title}`
+
   async function open() {
     dialog.showModal()
     // Sinon iOS encadre « Fermer », premier bouton de la fenêtre.
     heading.focus()
-    covers = (await import('../lib/covers.json')).default
+    const files = await Promise.all([import('../lib/covers.json'), import('../lib/previews.json')])
+    covers = files[0].default
+    previews = files[1].default
+  }
+
+  function listenTo(song: Song) {
+    if (playing === song) return stop()
+    onlisten()
+    playing = song
+    failed = false
+    audio.src = `https://audio-ssl.itunes.apple.com/itunes-assets/${previews[keyOf(song)].audio}`
+    // Changer d'extrait annule le précédent : seule la vraie panne compte.
+    audio.play().catch((cause) => (failed = cause.name !== 'AbortError'))
+  }
+
+  function stop() {
+    audio.pause()
+    playing = null
+  }
+
+  function handleClose() {
+    stop()
+    query = ''
+    onclose()
   }
 
   function choose(song: Song) {
@@ -33,11 +65,14 @@
   }
 </script>
 
+<svelte:document onvisibilitychange={() => document.hidden && stop()} />
+<audio bind:this={audio} onended={stop}></audio>
+
 <button class="open" onclick={open}>
   {current ? `${current.title}, ${current.artist}` : 'Choisir un morceau'}
 </button>
 
-<dialog bind:this={dialog} aria-labelledby="songs-title" onclose={() => (query = '')}>
+<dialog bind:this={dialog} aria-labelledby="songs-title" onclose={handleClose}>
   <div class="top">
     <div class="heading">
       <h2 id="songs-title" tabindex="-1" bind:this={heading}>Morceaux</h2>
@@ -60,18 +95,22 @@
         <ul>
           {#each artistSongs as song (song.title)}
             <li>
-              <button onclick={() => choose(song)}>
-                <span class="cover">
-                  {#if covers[`${artist}, ${song.title}`]}
-                    <img
-                      src={`https://coverartarchive.org/release-group/${covers[`${artist}, ${song.title}`]}/front-250`}
-                      alt=""
-                      loading="lazy"
-                      onerror={(event) => event.currentTarget.remove()}
-                    />
-                  {/if}
-                </span>
-                <span class="title">{song.title}</span>
+              {#if previews[keyOf(song)]}
+                <button
+                  class="cover"
+                  onclick={() => listenTo(song)}
+                  aria-label={`${playing === song ? 'Arrêter' : 'Écouter'} l’extrait de ${song.title}`}
+                >
+                  {@render cover(song)}
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d={playing === song ? 'M7 6h3.5v12H7zM13.5 6H17v12h-3.5z' : 'M8 5.5v13l10.5-6.5z'} />
+                  </svg>
+                </button>
+              {:else}
+                <span class="cover">{@render cover(song)}</span>
+              {/if}
+              <button class="choose" onclick={() => choose(song)}>
+                <span>{song.title}</span>
                 <span class="tuning">{song.tuning.name}</span>
               </button>
             </li>
@@ -82,7 +121,30 @@
       <p>Aucun morceau trouvé. Essaie le nom du groupe, ou choisis l’accordage directement.</p>
     {/each}
   </div>
+
+  {#if playing}
+    <div class="player">
+      <p role="status">
+        <strong>{playing.title}</strong>
+        {failed ? 'Extrait indisponible. Vérifie ta connexion.' : 'Extrait fourni par iTunes'}
+      </p>
+      <a href={`https://music.apple.com/fr/album/${previews[keyOf(playing)].track}`} target="_blank" rel="noopener">
+        Voir sur iTunes
+      </a>
+    </div>
+  {/if}
 </dialog>
+
+{#snippet cover(song: Song)}
+  {#if covers[keyOf(song)]}
+    <img
+      src={`https://coverartarchive.org/release-group/${covers[keyOf(song)]}/front-250`}
+      alt=""
+      loading="lazy"
+      onerror={(event) => event.currentTarget.remove()}
+    />
+  {/if}
+{/snippet}
 
 <style>
   .open {
@@ -188,18 +250,16 @@
     list-style: none;
   }
 
-  li button {
+  li {
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    width: 100%;
-    padding-block: 0.375rem;
     border-bottom: 1px solid rgb(255 255 255 / 0.16);
-    text-align: left;
   }
 
   /* Le dégradé reste visible hors ligne ou sans pochette. */
   .cover {
+    position: relative;
     flex: none;
     width: 3rem;
     height: 3rem;
@@ -215,12 +275,53 @@
     object-fit: cover;
   }
 
-  .title {
+  svg {
+    position: absolute;
+    inset: 0.625rem;
+    padding: 0.125rem;
+    border-radius: 50%;
+    background: rgb(0 0 0 / 0.7);
+    fill: var(--white);
+  }
+
+  .choose {
+    display: flex;
     flex: 1;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 3.75rem;
+    text-align: left;
   }
 
   .tuning {
     flex: none;
+    color: var(--cyan);
+    font-weight: 750;
+  }
+
+  .player {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 1.5rem calc(env(safe-area-inset-bottom) + 0.75rem);
+    border-top: 2px solid var(--fuchsia);
+  }
+
+  .player p {
+    margin: 0;
+    font-size: 0.875rem;
+  }
+
+  .player strong {
+    display: block;
+    font-size: 1rem;
+  }
+
+  .player a {
+    flex: none;
+    padding: 0.75rem 0;
     color: var(--cyan);
     font-weight: 750;
   }

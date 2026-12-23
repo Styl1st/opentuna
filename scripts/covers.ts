@@ -3,8 +3,7 @@
  * MusicBrainz donne l'album d'origine, Cover Art Archive dit si sa pochette existe.
  * Seuls les morceaux absents du fichier sont cherchés : supprimer une ligne pour la refaire.
  */
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
-import { runnerImport } from 'vite'
+import { complete, plain, request, wait } from './lookup.ts'
 
 interface ReleaseGroup {
   id: string
@@ -23,30 +22,8 @@ interface Recording {
   releases?: Release[]
 }
 
-const FILE = 'src/lib/covers.json'
 const TYPES = ['Album', 'EP', 'Single']
-
-const { module } = await runnerImport<typeof import('../src/lib/songs')>('./src/lib/songs.ts')
-const covers: Record<string, string> = existsSync(FILE) ? JSON.parse(readFileSync(FILE, 'utf8')) : {}
-
-const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
-const plain = (text: string) =>
-  text.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/&/g, 'and').replace(/[^\p{L}\p{N}]/gu, '')
 const quote = (text: string) => `"${text.replace(/["\\]/g, '\\$&')}"`
-
-async function request(url: string, options: RequestInit = {}): Promise<Response> {
-  for (let attempt = 1; ; attempt++) {
-    // Une connexion coupée se retente comme un serveur occupé.
-    const response = await fetch(url, {
-      ...options,
-      headers: { 'User-Agent': 'cover-lookup/1.0', Accept: 'application/json' },
-    }).catch(() => null)
-    if (response && response.status < 500 && response.status !== 429) return response
-    // MusicBrainz refuse souvent quelques demandes d'affilée quand il est chargé.
-    if (attempt === 40) throw new Error(`${response?.status ?? 'réseau'} ${url}`)
-    await wait(1500)
-  }
-}
 
 async function albums(artist: string, title: string): Promise<Release[]> {
   const query = `recording:${quote(title)} AND artist:${quote(artist)} AND status:official`
@@ -72,18 +49,13 @@ async function hasCover(id: string): Promise<boolean> {
   return (await request(url, { method: 'HEAD', redirect: 'manual' })).status === 307
 }
 
-for (const { artist, title } of module.songs) {
-  const key = `${artist}, ${title}`
-  if (covers[key]) continue
+await complete('src/lib/covers.json', async (artist, title) => {
   // MusicBrainz accepte une demande par seconde.
   const [releases] = await Promise.all([albums(artist, title), wait(1100)])
   const byId = new Map(releases.map((release) => [release['release-group'].id, release.title]))
   for (const [id, album] of [...byId].slice(0, 5)) {
     if (!(await hasCover(id))) continue
-    covers[key] = id
-    console.log(`${key} → ${album}`)
-    break
+    console.log(`${artist}, ${title} → ${album}`)
+    return id
   }
-  if (!covers[key]) console.log(`INTROUVABLE ${key}`)
-  writeFileSync(FILE, `${JSON.stringify(covers, null, 2)}\n`)
-}
+})

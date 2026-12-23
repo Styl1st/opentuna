@@ -20,6 +20,8 @@ Choisir un morceau met directement son accordage. La liste est dans `src/lib/son
 
 Les pochettes viennent de [Cover Art Archive](https://coverartarchive.org) : le navigateur les charge depuis ce site quand la liste est ouverte. Après avoir ajouté un morceau, `npm run covers` cherche la sienne et complète `src/lib/covers.json`. Les pochettes restent la propriété de leurs auteurs.
 
+Les extraits de 30 secondes sont fournis par l'iTunes Store et lus en direct, jamais enregistrés. `npm run previews` les cherche et complète `src/lib/previews.json`. [Les conditions d'Apple](https://performance-partners.apple.com/search-api) demandent de les accompagner d'un lien vers la boutique et de les réserver à la promotion du morceau.
+
 ## Développement
 
 Il faut Node.js 22.
