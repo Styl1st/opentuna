@@ -16,6 +16,7 @@
   let audio: HTMLAudioElement
   let playing: Song | null = $state.raw(null)
   let failed = $state(false)
+  let loading = $state(false)
   let currentTime = $state(0)
   let duration = $state(0)
   let previews = $state.raw<Record<string, { audio: string; track: string }>>({})
@@ -45,9 +46,14 @@
     onlisten()
     playing = song
     failed = false
+    loading = true
     audio.src = `https://audio-ssl.itunes.apple.com/itunes-assets/${previews[keyOf(song)].audio}`
     // Changer d'extrait annule le précédent : seule la vraie panne compte.
-    audio.play().catch((cause) => (failed = cause.name !== 'AbortError'))
+    audio.play().catch((cause) => {
+      if (cause.name === 'AbortError') return
+      failed = true
+      loading = false
+    })
   }
 
   function stop() {
@@ -68,7 +74,14 @@
 </script>
 
 <svelte:document onvisibilitychange={() => document.hidden && stop()} />
-<audio bind:this={audio} bind:currentTime bind:duration onended={stop}></audio>
+<audio
+  bind:this={audio}
+  bind:currentTime
+  bind:duration
+  onwaiting={() => (loading = true)}
+  onplaying={() => (loading = false)}
+  onended={stop}
+></audio>
 
 <button class="open" onclick={open}>
   {current ? `${current.title}, ${current.artist}` : 'Choisir un morceau'}
@@ -108,12 +121,12 @@
                     {#if playing === song}
                       <circle class="track" cx="12" cy="12" r="10.5" />
                       <circle
-                        class="progress"
+                        class={{ progress: true, loading }}
                         cx="12"
                         cy="12"
                         r="10.5"
                         pathLength="1"
-                        stroke-dashoffset={1 - (duration ? currentTime / duration : 0)}
+                        stroke-dashoffset={loading ? 0.75 : 1 - (duration ? currentTime / duration : 0)}
                       />
                     {/if}
                     <path d={playing === song ? 'M7 6h3.5v12H7zM13.5 6H17v12h-3.5z' : 'M8 5.5v13l10.5-6.5z'} />
@@ -139,7 +152,13 @@
     <div class="player">
       <p role="status">
         <strong>{playing.title}</strong>
-        {failed ? 'Extrait indisponible. Vérifie ta connexion.' : 'Extrait fourni par iTunes'}
+        {#if failed}
+          Extrait indisponible. Vérifie ta connexion.
+        {:else if loading}
+          Chargement de l’extrait
+        {:else}
+          Extrait fourni par iTunes
+        {/if}
       </p>
       <a href={`https://music.apple.com/fr/album/${previews[keyOf(playing)].track}`} target="_blank" rel="noopener">
         Voir sur iTunes
@@ -321,6 +340,29 @@
     stroke-dasharray: 1;
     transform: rotate(-90deg);
     transform-origin: center;
+  }
+
+  .loading {
+    animation: spin 800ms linear infinite;
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(270deg);
+    }
+  }
+
+  /* Sans tourner, l'arc clignote : on voit toujours que ça charge. */
+  @media (prefers-reduced-motion: reduce) {
+    .loading {
+      animation: blink 1.6s ease-in-out infinite;
+    }
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0.2;
+    }
   }
 
   .choose {
