@@ -73,7 +73,7 @@
 <style>
   .view {
     position: relative;
-    height: clamp(8.5rem, 25dvh, 19rem);
+    height: clamp(8.5rem, 22dvh, 19rem);
   }
 
   svg {

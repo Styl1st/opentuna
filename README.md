@@ -8,11 +8,15 @@ Sur iPhone : ouvrir le lien dans Safari, puis Partager, « Sur l'écran d'accuei
 
 ## Accordages
 
-- Standard : E, E♭, D, C♯, C
+- Standard : E, E♭, D, C♯, C, B
 - Drop : D, C♯, C, B, A♯, A
 - Open : C, D, E, G, et DADGAD
 
 Pour en ajouter un, ajouter une ligne dans `src/lib/tunings.ts`.
+
+## Morceaux
+
+Choisir un morceau met directement son accordage. La liste est dans `src/lib/songs.ts`. Un morceau y entre si son accordage est donné par le jeu Rocksmith ([liste sur Wikipédia](https://en.wikipedia.org/wiki/List_of_downloadable_songs_for_Rocksmith)) ou par deux sources concordantes.
 
 ## Développement
 
@@ -33,6 +37,8 @@ Le projet utilise [Svelte](https://svelte.dev), TypeScript et Vite. La hauteur d
 | `src/lib/microphone.ts` | Accès au micro |
 | `src/lib/pitch.ts` | Du son à la fréquence, sans rien savoir de la guitare |
 | `src/lib/tunings.ts` | Les accordages |
+| `src/lib/songs.ts` | Les morceaux et la recherche |
+| `src/lib/virtualGuitar.ts` | Le son de la guitare de démonstration |
 | `src/lib/tuner.svelte.ts` | Quelle corde, et de combien elle est fausse |
 | `src/components/` | L'interface |
 

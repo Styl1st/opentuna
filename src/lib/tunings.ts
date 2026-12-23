@@ -32,6 +32,7 @@ export const guitarTunings: TuningFamily[] = [
       tuning('standard-d', 'Standard D', 'D', 'D2 G2 C3 F3 A3 D4'),
       tuning('standard-c-sharp', 'Standard C♯', 'C♯', 'C#2 F#2 B2 E3 G#3 C#4'),
       tuning('standard-c', 'Standard C', 'C', 'C2 F2 Bb2 Eb3 G3 C4'),
+      tuning('standard-b', 'Standard B', 'B', 'B1 E2 A2 D3 F#3 B3'),
     ],
   },
   {

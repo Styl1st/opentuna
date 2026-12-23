@@ -1,10 +1,12 @@
 <script lang="ts">
   import Guidance from './components/Guidance.svelte'
   import HeadstockView from './components/HeadstockView.svelte'
+  import SongPicker from './components/SongPicker.svelte'
   import StringPicker from './components/StringPicker.svelte'
   import StringView from './components/StringView.svelte'
   import TuningPicker from './components/TuningPicker.svelte'
   import { type Listener, listen, microphoneErrorMessage } from './lib/microphone'
+  import type { Song } from './lib/songs'
   import { load, save } from './lib/storage'
   import { Tuner } from './lib/tuner.svelte'
   import { findTuning, guitarTunings } from './lib/tunings'
@@ -14,6 +16,7 @@
   // svelte-ignore state_referenced_locally
   const tuner = new Tuner(tuning, confirmTuned)
 
+  let song: Song | null = $state.raw(null)
   let status: 'off' | 'starting' | 'on' | 'demo' = $state('off')
   let error = $state('')
   /** L'utilisateur a activé le micro et ne l'a pas coupé, y compris lors d'une visite précédente. */
@@ -28,8 +31,14 @@
 
   function selectTuning(id: string) {
     tuning = findTuning(id)
+    song = null
     tuner.setTuning(tuning)
     save('tuning', id)
+  }
+
+  function selectSong(chosen: Song) {
+    selectTuning(chosen.tuning.id)
+    song = chosen
   }
 
   async function start({ silent = false } = {}) {
@@ -160,6 +169,7 @@
       {:else}
         <StringPicker {tuner} />
       {/if}
+      <SongPicker current={song} onselect={selectSong} />
       <TuningPicker families={guitarTunings} selected={tuning.id} onselect={selectTuning} />
     </div>
   </main>
