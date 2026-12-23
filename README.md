@@ -37,3 +37,7 @@ Le projet utilise [Svelte](https://svelte.dev), TypeScript et Vite. La hauteur d
 | `src/components/` | L'interface |
 
 Chaque envoi sur `main` lance les tests puis publie le site.
+
+## Licence
+
+[AGPL-3.0-or-later](LICENSE). Chacun peut utiliser, modifier et partager OpenTuna ; toute version publiée ou mise en ligne doit rester sous la même licence, avec son code source.
