@@ -89,6 +89,12 @@
 <section aria-label="Guitare de démonstration">
   <div class="guitar">
     <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} aria-hidden="true">
+      <defs>
+        <linearGradient id="varnish">
+          <stop offset="0" stop-color="var(--fuchsia)" />
+          <stop offset="1" stop-color="var(--cyan)" />
+        </linearGradient>
+      </defs>
       <rect class="neck" x="0" y="62" width="74" height="57" />
       <path
         class="head"
@@ -146,36 +152,36 @@
   }
 
   .neck {
-    fill: #4a2a20;
+    fill: #2a2433;
   }
 
   .head {
-    fill: #ecc98d;
+    fill: url(#varnish);
   }
 
   .nut,
   .post,
   .key {
-    fill: var(--nickel);
-    stroke: var(--deep);
+    fill: var(--white);
+    stroke: var(--black);
     stroke-width: 1.5;
   }
 
   .shaft {
-    stroke: var(--deep);
+    stroke: #a9a3b5;
     stroke-width: 5;
   }
 
   .string {
-    stroke: #7b8790;
+    stroke: #a9a3b5;
   }
 
   .string.selected {
-    stroke: var(--fiesta-red);
+    stroke: var(--white);
   }
 
   .key.selected {
-    fill: var(--fiesta-red);
+    fill: var(--fuchsia);
   }
 
   .pluck {

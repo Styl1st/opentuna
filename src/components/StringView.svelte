@@ -54,7 +54,7 @@
   {#if reading}
     <div class="target"></div>
     <div
-      class={['bubble', { 'in-tune': reading.inTune }]}
+      class={['bubble', { 'in-tune': reading.inTune, high: cents > 0 }]}
       style:top={`${((CENTER + shownBend) / (2 * CENTER)) * 100}%`}
     >
       {#if reading.inTune && tuned}
@@ -115,12 +115,16 @@
     justify-items: center;
     width: 4rem;
     height: 4rem;
-    background: var(--fiesta-red);
-    color: var(--deep);
+    background: var(--cyan);
+    color: var(--black);
     font-size: 1.375rem;
     font-weight: 800;
     font-variant-numeric: tabular-nums;
     line-height: 1.1;
+  }
+
+  .bubble.high {
+    background: var(--fuchsia);
   }
 
   .bubble.in-tune {

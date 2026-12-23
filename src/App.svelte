@@ -114,7 +114,18 @@
 
 <svelte:document onvisibilitychange={handleVisibility} />
 
-<div class={['app', { 'in-tune': reading?.inTune }]}>
+<div
+  class={[
+    'app',
+    reading && (reading.inTune ? 'in-tune' : reading.cents < 0 ? 'low' : 'high'),
+  ]}
+>
+  <div class="lights" aria-hidden="true">
+    <div class="fuchsia"></div>
+    <div class="cyan"></div>
+    <div class="flood"></div>
+  </div>
+
   <header>
     <h1>OpenTuna</h1>
     <div class="actions">
@@ -177,26 +188,78 @@
 
 <style>
   .app {
-    --ground: var(--placid-blue);
-    --ink: var(--nickel);
-    --on-ink: var(--placid-blue);
+    --ink: var(--white);
+    --on-ink: var(--black);
+    position: relative;
+    isolation: isolate;
     display: flex;
     flex-direction: column;
     min-height: 100dvh;
     padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
       env(safe-area-inset-left);
-    background: var(--ground);
     color: var(--ink);
-    transition:
-      background-color 180ms,
-      color 180ms;
+    transition: color 180ms;
   }
 
-  /* Toute la page change de couleur : ça se voit de loin, guitare en main. */
   .in-tune {
-    --ground: var(--surf-green);
-    --ink: var(--deep);
-    --on-ink: var(--surf-green);
+    --ink: var(--black);
+    --on-ink: var(--mint);
+  }
+
+  .lights,
+  .lights > * {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+  }
+
+  .lights > * {
+    transition:
+      opacity 400ms,
+      transform 600ms cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lights > * {
+      transition: none;
+    }
+  }
+
+  .fuchsia {
+    background:
+      radial-gradient(75vmax 42vmax at 100% 24%, rgb(255 61 212 / 0.98), transparent 70%),
+      radial-gradient(60vmax 40vmax at 62% 0%, rgb(107 43 255 / 0.6), transparent 72%);
+    opacity: 0.92;
+  }
+
+  .cyan {
+    background:
+      radial-gradient(70vmax 40vmax at 0% 46%, rgb(30 227 255 / 0.9), transparent 70%),
+      radial-gradient(60vmax 36vmax at 30% 66%, rgb(107 43 255 / 0.5), transparent 72%);
+    opacity: 0.92;
+  }
+
+  /* La lumière du côté où se trouve la note prend le dessus. */
+  .low .cyan,
+  .high .fuchsia {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+
+  .low .fuchsia,
+  .high .cyan {
+    opacity: 0.3;
+  }
+
+  /* Toute la page s'allume : ça se voit de loin, guitare en main. */
+  .flood {
+    background: linear-gradient(160deg, var(--mint) 35%, var(--cyan));
+    opacity: 0;
+  }
+
+  .in-tune .flood {
+    opacity: 1;
+    transition-duration: 180ms;
   }
 
   header,
@@ -281,8 +344,8 @@
     min-height: 3.5rem;
     padding-inline: 1.75rem;
     border-radius: 999px;
-    background: var(--fiesta-red);
-    color: var(--deep);
+    background: linear-gradient(100deg, var(--fuchsia), var(--cyan));
+    color: var(--black);
     font-size: 1.125rem;
     font-weight: 750;
   }

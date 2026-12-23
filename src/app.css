@@ -1,10 +1,11 @@
-/* Couleurs empruntées aux finitions de guitares électriques des années 60. */
+/* Des lumières de scène sur fond noir : le cyan éclaire le grave, le fuchsia l'aigu. */
 :root {
-  --placid-blue: #0f4c81;
-  --surf-green: #8fe0c0;
-  --fiesta-red: #ff6a4d;
-  --nickel: #f4f7f8;
-  --deep: #06243f;
+  --black: #000;
+  --white: #fff;
+  --cyan: #1ee3ff;
+  --fuchsia: #ff3dd4;
+  --violet: #6b2bff;
+  --mint: #3dffb4;
   color-scheme: dark;
   font: 1rem/1.45 'Anybody Variable', system-ui, sans-serif;
 }
@@ -23,7 +24,7 @@ fieldset {
 }
 
 body {
-  background: var(--placid-blue);
+  background: var(--black);
   -webkit-text-size-adjust: 100%;
 }
 

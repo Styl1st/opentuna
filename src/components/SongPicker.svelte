@@ -72,8 +72,7 @@
     padding-inline: 1rem;
     overflow: hidden;
     border-radius: 999px;
-    background: var(--ink);
-    color: var(--on-ink);
+    border: 2px solid currentColor;
     font-weight: 750;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -87,8 +86,8 @@
     margin: 0 auto;
     padding: 0;
     border: 0;
-    background: var(--nickel);
-    color: var(--deep);
+    background: #0d0a14;
+    color: var(--white);
   }
 
   dialog[open] {
@@ -97,7 +96,7 @@
   }
 
   dialog::backdrop {
-    background: rgb(6 36 63 / 0.7);
+    background: rgb(0 0 0 / 0.7);
   }
 
   .top {
@@ -132,9 +131,9 @@
     width: 100%;
     min-height: 3rem;
     padding-inline: 1rem;
-    border: 2px solid var(--deep);
+    border: 2px solid var(--fuchsia);
     border-radius: 999px;
-    background: white;
+    background: var(--black);
     color: inherit;
     font: inherit;
     -webkit-appearance: none;
@@ -142,7 +141,7 @@
   }
 
   input::placeholder {
-    color: #4d6275;
+    color: #b3adc0;
   }
 
   .results {
@@ -170,13 +169,13 @@
     gap: 1rem;
     width: 100%;
     min-height: 2.75rem;
-    border-bottom: 1px solid rgb(6 36 63 / 0.18);
+    border-bottom: 1px solid rgb(255 255 255 / 0.16);
     text-align: left;
   }
 
   .tuning {
     flex: none;
-    color: var(--placid-blue);
+    color: var(--cyan);
     font-weight: 750;
   }
 
