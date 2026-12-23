@@ -1,7 +1,8 @@
 import { expect, it } from 'vitest'
 import covers from './covers.json'
 import previews from './previews.json'
-import { searchSongs, songs } from './songs'
+import { catalogue, searchSongs, songs } from './songs'
+import { guitarTunings } from './tunings'
 
 const titles = (query: string) => searchSongs(query).map((song) => song.title)
 
@@ -11,8 +12,9 @@ it('ne contient aucun doublon', () => {
 })
 
 it('relie chaque morceau à un accordage connu', () => {
-  // findTuning renvoie le standard par défaut : il n'a pas de morceaux, donc il trahirait une faute.
-  expect(songs.filter((song) => song.tuning.id === 'standard-e')).toEqual([])
+  // findTuning renvoie le standard pour un identifiant inconnu : une faute passerait inaperçue.
+  const known = guitarTunings.flatMap((family) => family.tunings.map(({ id }) => id))
+  expect(Object.keys(catalogue).filter((id) => !known.includes(id))).toEqual([])
 })
 
 it('cherche sans accents ni ponctuation, par groupe, titre ou accordage', () => {
