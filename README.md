@@ -1,0 +1,39 @@
+# OpenTuna
+
+Un accordeur de guitare libre et gratuit, dans le navigateur. Il écoute la guitare au micro, reconnaît la corde jouée et dit s'il faut la tendre ou la détendre. Le son reste sur l'appareil.
+
+**L'utiliser : https://styl1st.github.io/opentuna/**
+
+Sur iPhone : ouvrir le lien dans Safari, puis Partager, « Sur l'écran d'accueil ». Il marche ensuite comme une app, même hors ligne.
+
+## Accordages
+
+- Standard : E, E♭, D, C♯, C
+- Drop : D, C♯, C, B, A♯, A
+- Open : C, D, E, G, et DADGAD
+
+Pour en ajouter un, ajouter une ligne dans `src/lib/tunings.ts`.
+
+## Développement
+
+Il faut Node.js 22.
+
+```sh
+npm install
+npm run dev     # serveur local
+npm test        # tests de la détection et des accordages
+npm run check   # types
+npm run build   # site construit dans dist/
+```
+
+Le projet utilise [Svelte](https://svelte.dev), TypeScript et Vite. La hauteur du son est mesurée par [pitchy](https://github.com/ianprime0509/pitchy).
+
+| Fichier | Rôle |
+| --- | --- |
+| `src/lib/microphone.ts` | Accès au micro |
+| `src/lib/pitch.ts` | Du son à la fréquence, sans rien savoir de la guitare |
+| `src/lib/tunings.ts` | Les accordages |
+| `src/lib/tuner.svelte.ts` | Quelle corde, et de combien elle est fausse |
+| `src/components/` | L'interface |
+
+Chaque envoi sur `main` lance les tests puis publie le site.

@@ -1,0 +1,33 @@
+// La version et la liste des fichiers sont remplies à la construction (vite.config.ts).
+const CACHE = 'opentuna-__VERSION__'
+const FILES = ['__FILES__']
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES)))
+  self.skipWaiting()
+})
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter((key) => key.startsWith('opentuna-') && key !== CACHE)
+            .map((key) => caches.delete(key)),
+        ),
+      ),
+  )
+})
+
+self.addEventListener('fetch', (event) => {
+  const { request } = event
+  if (request.method !== 'GET') return
+  // La page vient du réseau quand il est là, pour recevoir les mises à jour.
+  event.respondWith(
+    request.mode === 'navigate'
+      ? fetch(request).catch(() => caches.match('./'))
+      : caches.match(request, { ignoreVary: true }).then((hit) => hit ?? fetch(request)),
+  )
+})

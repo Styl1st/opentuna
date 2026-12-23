@@ -1,0 +1,43 @@
+/* Couleurs empruntées aux finitions de guitares électriques des années 60. */
+:root {
+  --placid-blue: #0f4c81;
+  --surf-green: #8fe0c0;
+  --fiesta-red: #ff6a4d;
+  --nickel: #f4f7f8;
+  --deep: #06243f;
+  color-scheme: dark;
+  font: 1rem/1.45 'Anybody Variable', system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+p,
+fieldset {
+  margin: 0;
+}
+
+body {
+  background: var(--placid-blue);
+  -webkit-text-size-adjust: 100%;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
