@@ -18,7 +18,7 @@ Pour en ajouter un, ajouter une ligne dans `src/lib/tunings.ts`.
 
 Choisir un morceau met directement son accordage. La liste est dans `src/lib/songs.ts`. Un morceau y entre si son accordage est donné par le jeu Rocksmith ([liste sur Wikipédia](https://en.wikipedia.org/wiki/List_of_downloadable_songs_for_Rocksmith)) ou par deux sources concordantes.
 
-Les pochettes viennent de [Cover Art Archive](https://coverartarchive.org) : le navigateur les charge depuis ce site quand la liste est ouverte. Après avoir ajouté un morceau, `npm run covers` cherche la sienne et complète `src/lib/covers.json`. Les pochettes restent la propriété de leurs auteurs.
+Les pochettes viennent de [Cover Art Archive](https://coverartarchive.org) : le navigateur les charge depuis ce site au démarrage, puis les garde pour les visites suivantes. Après avoir ajouté un morceau, `npm run covers` cherche la sienne et complète `src/lib/covers.json`. Les pochettes restent la propriété de leurs auteurs.
 
 Les extraits de 30 secondes sont fournis par l'iTunes Store et lus en direct, jamais enregistrés. `npm run previews` les cherche et complète `src/lib/previews.json`. [Les conditions d'Apple](https://performance-partners.apple.com/search-api) demandent de les accompagner d'un lien vers la boutique et de les réserver à la promotion du morceau.
 

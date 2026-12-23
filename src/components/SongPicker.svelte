@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { firstCoversReady } from '../lib/intro'
   import { type Song, searchSongs, songs } from '../lib/songs'
 
   interface Props {
@@ -32,13 +33,29 @@
 
   const keyOf = (song: Song) => `${song.artist}, ${song.title}`
 
-  async function open() {
+  // Les pochettes se chargent d'avance, dans l'ordre de la liste et quelques-unes à la fois.
+  // Celles qu'on fait défiler plus vite passent devant grâce à loading="lazy".
+  const FIRST_COVERS = 10
+  let settled = $state(0)
+  const coverRank = $derived(
+    new Map(searchSongs('').filter((song) => covers[keyOf(song)]).map((song, i) => [song, i])),
+  )
+  const isNext = (song: Song) => (coverRank.get(song) ?? 0) < settled + FIRST_COVERS
+
+  function settle() {
+    settled++
+    if (settled === FIRST_COVERS) firstCoversReady()
+  }
+
+  void Promise.all([import('../lib/covers.json'), import('../lib/previews.json')]).then((files) => {
+    covers = files[0].default
+    previews = files[1].default
+  }, firstCoversReady)
+
+  function open() {
     dialog.showModal()
     // Sinon iOS encadre « Fermer », premier bouton de la fenêtre.
     heading.focus()
-    const files = await Promise.all([import('../lib/covers.json'), import('../lib/previews.json')])
-    covers = files[0].default
-    previews = files[1].default
   }
 
   function listenTo(song: Song) {
@@ -181,8 +198,12 @@
     <img
       src={`https://coverartarchive.org/release-group/${covers[keyOf(song)]}/front-250`}
       alt=""
-      loading="lazy"
-      onerror={(event) => event.currentTarget.remove()}
+      loading={isNext(song) ? 'eager' : 'lazy'}
+      onload={settle}
+      onerror={(event) => {
+        event.currentTarget.remove()
+        settle()
+      }}
     />
   {/if}
 {/snippet}

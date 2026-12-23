@@ -23,8 +23,11 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const { request } = event
-  // Les pochettes et les extraits viennent d'autres sites : on ne les garde pas.
-  if (request.method !== 'GET' || new URL(request.url).origin !== location.origin) return
+  if (request.method !== 'GET') return
+  const { origin } = new URL(request.url)
+  if (origin === 'https://coverartarchive.org') return event.respondWith(cover(request))
+  // Les extraits ne doivent pas être gardés : ce sont les conditions d'Apple.
+  if (origin !== location.origin) return
   // La page vient du réseau quand il est là, pour recevoir les mises à jour.
   event.respondWith(
     request.mode === 'navigate'
@@ -32,3 +35,18 @@ self.addEventListener('fetch', (event) => {
       : caches.match(request, { ignoreVary: true }).then((hit) => hit ?? fetch(request)),
   )
 })
+
+/** Les pochettes restent d'une visite et d'une version à l'autre : elles ne changent pas. */
+async function cover(request) {
+  const cache = await caches.open('pochettes')
+  const hit = await cache.match(request.url, { ignoreVary: true })
+  if (hit) return hit
+  try {
+    const response = await fetch(request.url)
+    if (response.ok) await cache.put(request.url, response.clone())
+    return response
+  } catch {
+    // Un serveur d'images sans CORS : on affiche sans garder.
+    return fetch(request)
+  }
+}

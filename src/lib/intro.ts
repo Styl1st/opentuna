@@ -1,9 +1,12 @@
 /** L'animation est dans index.html, pour s'afficher avant même que ce code arrive. */
-const DURATION_MS = 1900
+const DURATION_MS = 3200
 /** Sans réseau, on n'attend pas plus longtemps : l'accordeur marche sans la liste. */
-const LONGEST_WAIT_MS = 6000
+const LONGEST_WAIT_MS = 5500
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
+
+export let firstCoversReady = () => {}
+const firstCovers = new Promise<void>((resolve) => (firstCoversReady = resolve))
 
 async function play() {
   const intro = document.getElementById('intro')!
@@ -12,8 +15,7 @@ async function play() {
     // performance.now() part de l'ouverture de la page, comme l'animation.
     wait(still ? 0 : DURATION_MS - performance.now()),
     document.fonts.ready,
-    import('./covers.json'),
-    import('./previews.json'),
+    firstCovers,
   ])
   const skipped = new Promise((resolve) => intro.addEventListener('pointerdown', resolve))
   await Promise.race([ready, wait(LONGEST_WAIT_MS), skipped])
