@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs'
+import { alphaTab } from '@coderline/alphatab-vite'
 import { svelte } from '@sveltejs/vite-plugin-svelte'
 import type { Plugin } from 'vite'
 import { defineConfig } from 'vitest/config'
@@ -10,7 +11,8 @@ function serviceWorker(): Plugin {
     apply: 'build',
     enforce: 'post',
     generateBundle(_options, bundle) {
-      const files = ['./', ...Object.keys(bundle).filter((file) => file !== 'index.html')]
+      const onDemand = /index\.html$|alphaTab|score-|Bravura|sonivox/
+      const files = ['./', ...Object.keys(bundle).filter((file) => !onDemand.test(file))]
       const source = readFileSync('src/sw.js', 'utf8')
         .replace('__VERSION__', String(Date.now()))
         .replace("['__FILES__']", JSON.stringify(files))
@@ -21,5 +23,5 @@ function serviceWorker(): Plugin {
 
 export default defineConfig({
   base: './',
-  plugins: [svelte(), serviceWorker()],
+  plugins: [svelte(), alphaTab({ assetOutputDir: false }), serviceWorker()],
 })

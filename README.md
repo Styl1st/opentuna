@@ -22,6 +22,12 @@ Les pochettes viennent de [Cover Art Archive](https://coverartarchive.org) : le 
 
 Les extraits de 30 secondes sont fournis par l'iTunes Store et lus en direct, jamais enregistrés. `npm run previews` les cherche et complète `src/lib/previews.json`. [Les conditions d'Apple](https://performance-partners.apple.com/search-api) demandent de les accompagner d'un lien vers la boutique et de les réserver à la promotion du morceau.
 
+## Tablatures
+
+Le bouton « Tablatures » affiche et joue des fichiers Guitar Pro (.gp, .gp3, .gp4, .gp5, .gpx) et MusicXML : tablature, partition, instruments de synthèse et barre qui suit la lecture. Les fichiers restent sur l'appareil. OpenTuna ne fournit pas de tablatures de morceaux protégés : il propose un lien vers Songsterr, des airs du domaine public (`src/lib/examples.ts`) et des riffs inventés dans l'accordage choisi (`src/lib/riff.ts`).
+
+L'affichage et le son viennent d'[alphaTab](https://alphatab.net) (MPL 2.0), avec la police Bravura (OFL) et la banque de sons Sonivox (Apache 2.0).
+
 ## Développement
 
 Il faut Node.js 22.

@@ -12,6 +12,7 @@ export interface Note {
   /** « Do♯ » */
   french: string
   octave: number
+  midi: number
   frequency: number
 }
 
@@ -26,6 +27,7 @@ export function parseNote(text: string): Note {
     label: letter + sign,
     french: FRENCH[letter] + sign,
     octave: Number(octave),
+    midi,
     frequency: 440 * 2 ** ((midi - 69) / 12),
   }
 }

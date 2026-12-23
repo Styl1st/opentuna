@@ -210,7 +210,8 @@
 
 <style>
   .open {
-    width: 100%;
+    flex: 1;
+    min-width: 0;
     min-height: 2.75rem;
     padding-inline: 1rem;
     overflow: hidden;

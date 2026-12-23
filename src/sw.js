@@ -32,7 +32,7 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     request.mode === 'navigate'
       ? fetch(request.url, { cache: 'no-cache' }).catch(() => caches.match('./'))
-      : caches.match(request, { ignoreVary: true }).then((hit) => hit ?? fetch(request)),
+      : caches.match(request, { ignoreVary: true }).then((hit) => hit ?? fetchAndKeep(request)),
   )
 })
 
@@ -49,4 +49,14 @@ async function cover(request) {
     // Un serveur d'images sans CORS : on affiche sans garder.
     return fetch(request)
   }
+}
+
+/** Le lecteur de tablatures est lourd : il n'est gardé qu'après une première utilisation. */
+async function fetchAndKeep(request) {
+  const response = await fetch(request)
+  if (response.status === 200 && request.url.includes('/assets/')) {
+    const copy = response.clone()
+    void caches.open(CACHE).then((cache) => cache.put(request, copy))
+  }
+  return response
 }

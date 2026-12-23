@@ -4,6 +4,7 @@
   import SongPicker from './components/SongPicker.svelte'
   import StringPicker from './components/StringPicker.svelte'
   import StringView from './components/StringView.svelte'
+  import TabPlayer from './components/TabPlayer.svelte'
   import TuningPicker from './components/TuningPicker.svelte'
   import { introDone } from './lib/intro'
   import { type Listener, listen, microphoneErrorMessage } from './lib/microphone'
@@ -71,6 +72,15 @@
     status = 'off'
     tuner.clear()
     void wakeLock?.release()
+  }
+
+  /** Pour écouter un morceau sans que l'accordeur l'entende. */
+  function hush() {
+    if (status === 'on') pause()
+  }
+
+  function resume() {
+    if (wanted) void start({ silent: true })
   }
 
   function turnOff() {
@@ -184,12 +194,10 @@
       {:else}
         <StringPicker {tuner} />
       {/if}
-      <SongPicker
-        current={song}
-        onselect={selectSong}
-        onlisten={() => status === 'on' && pause()}
-        onclose={() => wanted && start({ silent: true })}
-      />
+      <div class="music">
+        <SongPicker current={song} onselect={selectSong} onlisten={hush} onclose={resume} />
+        <TabPlayer {song} {tuning} onselect={selectTuning} onlisten={hush} onclose={resume} />
+      </div>
       <TuningPicker families={guitarTunings} selected={tuning.id} onselect={selectTuning} />
     </div>
   </main>
@@ -368,6 +376,11 @@
     display: grid;
     gap: 0.75rem;
     padding-block: 0.25rem 0.75rem;
+  }
+
+  .music {
+    display: flex;
+    gap: 0.5rem;
   }
 
   /* Téléphone à l'horizontale : la corde à gauche, les réglages à droite. */
