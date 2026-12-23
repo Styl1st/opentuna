@@ -1,5 +1,6 @@
 <script lang="ts">
   import Guidance from './components/Guidance.svelte'
+  import HeadstockView from './components/HeadstockView.svelte'
   import StringPicker from './components/StringPicker.svelte'
   import StringView from './components/StringView.svelte'
   import TuningPicker from './components/TuningPicker.svelte'
@@ -7,16 +8,18 @@
   import { load, save } from './lib/storage'
   import { Tuner } from './lib/tuner.svelte'
   import { findTuning, guitarTunings } from './lib/tunings'
+  import { type VirtualGuitar, createVirtualGuitar } from './lib/virtualGuitar'
 
   let tuning = $state.raw(findTuning(load('tuning')))
   // svelte-ignore state_referenced_locally
   const tuner = new Tuner(tuning, confirmTuned)
 
-  let status: 'off' | 'starting' | 'on' = $state('off')
+  let status: 'off' | 'starting' | 'on' | 'demo' = $state('off')
   let error = $state('')
   /** L'utilisateur a activé le micro et ne l'a pas coupé, y compris lors d'une visite précédente. */
   let wanted = load('microphone') === 'on'
   let listener: Listener | undefined
+  let virtualGuitar: VirtualGuitar | undefined = $state.raw()
   let wakeLock: WakeLockSentinel | undefined
 
   const reading = $derived(tuner.reading)
@@ -54,6 +57,7 @@
   function pause() {
     listener?.stop()
     listener = undefined
+    virtualGuitar = undefined
     status = 'off'
     tuner.clear()
     void wakeLock?.release()
@@ -63,6 +67,19 @@
     pause()
     wanted = false
     save('microphone', 'off')
+  }
+
+  function startDemo() {
+    pause()
+    virtualGuitar = createVirtualGuitar((frequency) => tuner.push(frequency))
+    listener = virtualGuitar
+    status = 'demo'
+  }
+
+  function leaveDemo() {
+    pause()
+    tuner.setTuning(tuning)
+    if (wanted) void start({ silent: true })
   }
 
   // iOS coupe le micro quand on quitte l'app : on le relâche en sortant et on le reprend au retour.
@@ -91,9 +108,16 @@
 <div class={['app', { 'in-tune': reading?.inTune }]}>
   <header>
     <h1>OpenTuna</h1>
-    {#if status === 'on'}
-      <button class="quiet" onclick={turnOff}>Couper le micro</button>
-    {/if}
+    <div class="actions">
+      {#if status === 'demo'}
+        <button class="quiet" onclick={leaveDemo}>Quitter la démo</button>
+      {:else}
+        <button class="quiet" onclick={startDemo} disabled={status === 'starting'}>Démo</button>
+        {#if status === 'on'}
+          <button class="quiet" onclick={turnOff}>Couper le micro</button>
+        {/if}
+      {/if}
+    </div>
   </header>
 
   <main>
@@ -114,7 +138,7 @@
       />
 
       <div class="message">
-        {#if status !== 'on'}
+        {#if status === 'off' || status === 'starting'}
           <button class="start" onclick={() => start()} disabled={status === 'starting'}>
             {status === 'starting' ? 'Le micro démarre' : 'Activer le micro'}
           </button>
@@ -131,7 +155,11 @@
     </section>
 
     <div class="controls">
-      <StringPicker {tuner} />
+      {#if virtualGuitar}
+        <HeadstockView {tuner} play={virtualGuitar.play} />
+      {:else}
+        <StringPicker {tuner} />
+      {/if}
       <TuningPicker families={guitarTunings} selected={tuning.id} onselect={selectTuning} />
     </div>
   </main>
@@ -182,10 +210,16 @@
     font-stretch: 125%;
   }
 
+  .actions {
+    display: flex;
+    margin-right: -0.5rem;
+  }
+
   .quiet {
     min-height: 2.75rem;
     padding-inline: 0.5rem;
-    margin-right: -0.5rem;
+    font-size: 0.9375rem;
+    white-space: nowrap;
     text-decoration: underline;
     text-underline-offset: 0.25em;
   }

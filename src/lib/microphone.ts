@@ -41,8 +41,26 @@ export async function listen(
     throw new Error('Audio en pause')
   }
 
+  const listener = analyse(context, context.createMediaStreamSource(stream), onPitch)
+  const [track] = stream.getAudioTracks()
+  track.addEventListener('ended', onEnded)
+  return {
+    ...listener,
+    stop: () => {
+      track.stop()
+      listener.stop()
+    },
+  }
+}
+
+/** Mesure la hauteur d'une source audio à intervalle régulier. L'arrêt ferme le contexte. */
+export function analyse(
+  context: AudioContext,
+  source: AudioNode,
+  onPitch: (frequency: number | null) => void,
+): Listener {
   const analyser = new AnalyserNode(context, { fftSize: WINDOW_SIZE })
-  context.createMediaStreamSource(stream).connect(analyser)
+  source.connect(analyser)
 
   const samples = new Float32Array(WINDOW_SIZE)
   const detect = createPitchDetector()
@@ -57,14 +75,6 @@ export async function listen(
     analyser.getFloatTimeDomainData(samples)
     onPitch(detect(samples, context.sampleRate))
   }, READ_INTERVAL_MS)
-
-  const stop = () => {
-    clearInterval(timer)
-    stream.getTracks().forEach((track) => track.stop())
-    void context.close()
-  }
-  stream.getAudioTracks()[0].addEventListener('ended', onEnded)
-
 
   const chime = () => {
     const now = context.currentTime
@@ -83,7 +93,13 @@ export async function listen(
     })
   }
 
-  return { stop, chime }
+  return {
+    chime,
+    stop: () => {
+      clearInterval(timer)
+      void context.close()
+    },
+  }
 }
 
 export function microphoneErrorMessage(error: unknown): string {
