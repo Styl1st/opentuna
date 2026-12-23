@@ -31,7 +31,11 @@ export class Tuner {
   #stable = 0
   #stableKey = ''
 
-  constructor(tuning: Tuning) {
+  /** `onTuned` est appelé quand une corde devient juste et le reste. */
+  constructor(
+    tuning: Tuning,
+    private readonly onTuned: () => void = () => {},
+  ) {
     this.setTuning(tuning)
   }
 
@@ -78,7 +82,10 @@ export class Tuner {
     const key = `${string}:${inTune}`
     this.#stable = key === this.#stableKey ? this.#stable + 1 : 1
     this.#stableKey = key
-    if (this.#stable === STABLE_READINGS) this.tuned[string] = inTune
+    if (this.#stable === STABLE_READINGS && this.tuned[string] !== inTune) {
+      this.tuned[string] = inTune
+      if (inTune) this.onTuned()
+    }
   }
 
   #nearestString(frequency: number): number {

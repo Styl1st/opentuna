@@ -1,28 +1,22 @@
 <script lang="ts">
+  import Guidance from './components/Guidance.svelte'
   import StringPicker from './components/StringPicker.svelte'
   import StringView from './components/StringView.svelte'
   import TuningPicker from './components/TuningPicker.svelte'
-  import { listen, microphoneErrorMessage } from './lib/microphone'
+  import { type Listener, listen, microphoneErrorMessage } from './lib/microphone'
+  import { load, save } from './lib/storage'
   import { Tuner } from './lib/tuner.svelte'
   import { findTuning, guitarTunings } from './lib/tunings'
 
-  const STORAGE_KEY = 'opentuna:tuning'
-
-  function savedTuningId(): string | null {
-    try {
-      return localStorage.getItem(STORAGE_KEY)
-    } catch {
-      return null
-    }
-  }
-
-  let tuning = $state.raw(findTuning(savedTuningId()))
+  let tuning = $state.raw(findTuning(load('tuning')))
   // svelte-ignore state_referenced_locally
-  const tuner = new Tuner(tuning)
+  const tuner = new Tuner(tuning, confirmTuned)
 
   let status: 'off' | 'starting' | 'on' = $state('off')
   let error = $state('')
-  let stop = () => {}
+  /** L'utilisateur a activé le micro et ne l'a pas coupé, y compris lors d'une visite précédente. */
+  let wanted = load('microphone') === 'on'
+  let listener: Listener | undefined
   let wakeLock: WakeLockSentinel | undefined
 
   const reading = $derived(tuner.reading)
@@ -31,46 +25,67 @@
   function selectTuning(id: string) {
     tuning = findTuning(id)
     tuner.setTuning(tuning)
-    try {
-      localStorage.setItem(STORAGE_KEY, id)
-    } catch {
-      // Stockage indisponible (navigation privée) : le choix vaut pour cette visite.
-    }
+    save('tuning', id)
   }
 
-  async function keepScreenOn() {
-    if (status !== 'on' || document.visibilityState !== 'visible') return
-    wakeLock = await navigator.wakeLock?.request('screen').catch(() => undefined)
-  }
-
-  async function start() {
+  async function start({ silent = false } = {}) {
+    if (status !== 'off') return
     status = 'starting'
     error = ''
     try {
-      stop = await listen((frequency) => tuner.push(frequency), turnOff)
+      const started = await listen((frequency) => tuner.push(frequency), handleLostMicrophone)
+      if (document.hidden) {
+        started.stop()
+        status = 'off'
+        return
+      }
+      listener = started
       status = 'on'
-      void keepScreenOn()
+      wanted = true
+      save('microphone', 'on')
+      wakeLock = await navigator.wakeLock?.request('screen').catch(() => undefined)
     } catch (cause) {
       status = 'off'
-      error = microphoneErrorMessage(cause)
+      if (!silent) error = microphoneErrorMessage(cause)
     }
   }
 
-  function turnOff() {
-    stop()
+  function pause() {
+    listener?.stop()
+    listener = undefined
     status = 'off'
     tuner.clear()
     void wakeLock?.release()
   }
 
-  function advice(cents: number, played: string, label: string): string {
-    const rounded = Math.round(Math.abs(cents))
-    if (rounded > 60) return `Tu joues ${played}, vise ${label}`
-    return `${rounded} ${rounded > 1 ? 'cents' : 'cent'} trop ${cents < 0 ? 'bas' : 'haut'}`
+  function turnOff() {
+    pause()
+    wanted = false
+    save('microphone', 'off')
+  }
+
+  // iOS coupe le micro quand on quitte l'app : on le relâche en sortant et on le reprend au retour.
+  function handleVisibility() {
+    if (document.hidden) {
+      if (status === 'on') pause()
+    } else if (wanted) void start({ silent: true })
+  }
+
+  function handleLostMicrophone() {
+    pause()
+    if (!document.hidden) void start()
+  }
+
+  if (wanted) void start({ silent: true })
+
+  function confirmTuned() {
+    listener?.chime()
+    // Safari sur iPhone n'a pas cette fonction : le son et la coche suffisent.
+    navigator.vibrate?.([60, 60, 120])
   }
 </script>
 
-<svelte:document onvisibilitychange={keepScreenOn} />
+<svelte:document onvisibilitychange={handleVisibility} />
 
 <div class={['app', { 'in-tune': reading?.inTune }]}>
   <header>
@@ -98,27 +113,17 @@
 
       <div class="message">
         {#if status !== 'on'}
-          <button class="start" onclick={start} disabled={status === 'starting'}>
-            Activer le micro
+          <button class="start" onclick={() => start()} disabled={status === 'starting'}>
+            {status === 'starting' ? 'Le micro démarre' : 'Activer le micro'}
           </button>
           <p class="detail" role="alert">{error}</p>
         {:else}
-          <p class="instruction" aria-live="polite">
-            {#if !reading}
-              Joue une corde
-            {:else if reading.inTune}
-              C’est juste
-            {:else if reading.cents < 0}
-              Tends la corde
-            {:else}
-              Détends la corde
-            {/if}
-          </p>
-          <p class="detail">
-            {#if reading && target && !reading.inTune}
-              {advice(reading.cents, reading.played, target.label)}
-            {/if}
-          </p>
+          <Guidance
+            {reading}
+            target={target?.label ?? ''}
+            tuned={reading ? tuner.tuned[reading.string] : false}
+            allTuned={tuner.tuned.every(Boolean)}
+          />
         {/if}
       </div>
     </section>
@@ -221,17 +226,9 @@
     padding-inline: 1rem;
   }
 
-  .instruction {
-    font-size: clamp(1.5rem, 6vw, 2.25rem);
-    font-weight: 700;
-    font-stretch: 115%;
-    line-height: 1.2;
-  }
-
   .detail {
     max-width: 32rem;
     margin: 0.5rem auto 0;
-    font-variant-numeric: tabular-nums;
   }
 
   .start {
@@ -269,10 +266,6 @@
 
     .tuning-name {
       font-size: 2rem;
-    }
-
-    .instruction {
-      font-size: 1.375rem;
     }
   }
 </style>

@@ -3,7 +3,7 @@ const CACHE = 'opentuna-__VERSION__'
 const FILES = ['__FILES__']
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES)))
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES.map((file) => new Request(file, { cache: 'reload' })))))
   self.skipWaiting()
 })
 
@@ -27,7 +27,7 @@ self.addEventListener('fetch', (event) => {
   // La page vient du réseau quand il est là, pour recevoir les mises à jour.
   event.respondWith(
     request.mode === 'navigate'
-      ? fetch(request).catch(() => caches.match('./'))
+      ? fetch(request.url, { cache: 'no-cache' }).catch(() => caches.match('./'))
       : caches.match(request, { ignoreVary: true }).then((hit) => hit ?? fetch(request)),
   )
 })

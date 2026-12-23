@@ -24,6 +24,19 @@ it('décrit des accordages valides, à six cordes, du grave à l’aigu, sans do
   }
 })
 
+it('prévient une seule fois par corde accordée', () => {
+  let count = 0
+  const tuner = new Tuner(findTuning('standard-e'), () => count++)
+  play(tuner, 110, 5)
+  expect(count).toBe(0)
+  play(tuner, 110, 30)
+  play(tuner, null, 50)
+  play(tuner, 110, 30)
+  expect(count).toBe(1)
+  play(tuner, 146.83, 30)
+  expect(count).toBe(2)
+})
+
 it('coche chaque corde du drop C♯ une fois juste', () => {
   const tuning = findTuning('drop-c-sharp')
   const tuner = new Tuner(tuning)
