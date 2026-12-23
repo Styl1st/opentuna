@@ -7,6 +7,11 @@ export const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve,
 export const plain = (text: string) =>
   text.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/&/g, 'and').replace(/[^\p{L}\p{N}]/gu, '')
 
+/** « The Jimi Hendrix Experience » vaut pour « Jimi Hendrix », mais pas un groupe hommage. */
+export const sameArtist = (name: string, artist: string) =>
+  !/tribute|karaoke/i.test(name) &&
+  plain(name.replace(/^the /i, '')).startsWith(plain(artist.replace(/^the /i, '')))
+
 export async function request(url: string, options: RequestInit = {}): Promise<Response> {
   for (let attempt = 1; ; attempt++) {
     // Une connexion coupée se retente comme un serveur occupé.

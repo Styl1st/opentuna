@@ -3,7 +3,7 @@
  * MusicBrainz donne l'album d'origine, Cover Art Archive dit si sa pochette existe.
  * Seuls les morceaux absents du fichier sont cherchés : supprimer une ligne pour la refaire.
  */
-import { complete, plain, request, wait } from './lookup.ts'
+import { complete, plain, request, sameArtist, wait } from './lookup.ts'
 
 interface ReleaseGroup {
   id: string
@@ -36,7 +36,7 @@ async function albums(artist: string, title: string): Promise<Release[]> {
     .filter((recording) => plain(recording.title).startsWith(plain(title)))
     .filter((recording) =>
       recording['artist-credit'].some((credit) =>
-        [credit.name, credit.artist.name].some((name) => plain(name) === plain(artist)),
+        [credit.name, credit.artist.name].some((name) => sameArtist(name, artist)),
       ),
     )
     .flatMap((recording) => recording.releases ?? [])
