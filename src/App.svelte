@@ -267,13 +267,14 @@
     width: 100%;
     max-width: 44rem;
     margin-inline: auto;
-    padding-inline: 1rem;
+    padding-inline: 1.25rem;
   }
 
   header {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    margin-top: 0.5rem;
     min-height: 3.5rem;
   }
 

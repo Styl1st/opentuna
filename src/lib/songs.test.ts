@@ -1,4 +1,5 @@
 import { expect, it } from 'vitest'
+import covers from './covers.json'
 import { searchSongs, songs } from './songs'
 
 const titles = (query: string) => searchSongs(query).map((song) => song.title)
@@ -22,4 +23,9 @@ it('cherche sans accents ni ponctuation, par groupe, titre ou accordage', () => 
     'My Own Summer (Shove It)',
   ])
   expect(titles('zzz')).toEqual([])
+})
+
+it('ne garde que des pochettes de morceaux connus', () => {
+  const keys = songs.map((song) => `${song.artist}, ${song.title}`)
+  expect(Object.keys(covers).filter((key) => !keys.includes(key))).toEqual([])
 })

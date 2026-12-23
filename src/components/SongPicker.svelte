@@ -8,7 +8,9 @@
   let { current, onselect }: Props = $props()
 
   let dialog: HTMLDialogElement
+  let heading: HTMLHeadingElement
   let query = $state('')
+  let covers = $state.raw<Record<string, string>>({})
 
   const groups = $derived.by(() => {
     const byArtist = new Map<string, Song[]>()
@@ -18,20 +20,27 @@
     return byArtist
   })
 
+  async function open() {
+    dialog.showModal()
+    // Sinon iOS encadre « Fermer », premier bouton de la fenêtre.
+    heading.focus()
+    covers = (await import('../lib/covers.json')).default
+  }
+
   function choose(song: Song) {
     onselect(song)
     dialog.close()
   }
 </script>
 
-<button class="open" onclick={() => dialog.showModal()}>
+<button class="open" onclick={open}>
   {current ? `${current.title}, ${current.artist}` : 'Choisir un morceau'}
 </button>
 
 <dialog bind:this={dialog} aria-labelledby="songs-title" onclose={() => (query = '')}>
   <div class="top">
     <div class="heading">
-      <h2 id="songs-title">Morceaux</h2>
+      <h2 id="songs-title" tabindex="-1" bind:this={heading}>Morceaux</h2>
       <button class="close" onclick={() => dialog.close()}>Fermer</button>
     </div>
     <input
@@ -52,7 +61,17 @@
           {#each artistSongs as song (song.title)}
             <li>
               <button onclick={() => choose(song)}>
-                <span>{song.title}</span>
+                <span class="cover">
+                  {#if covers[`${artist}, ${song.title}`]}
+                    <img
+                      src={`https://coverartarchive.org/release-group/${covers[`${artist}, ${song.title}`]}/front-250`}
+                      alt=""
+                      loading="lazy"
+                      onerror={(event) => event.currentTarget.remove()}
+                    />
+                  {/if}
+                </span>
+                <span class="title">{song.title}</span>
                 <span class="tuning">{song.tuning.name}</span>
               </button>
             </li>
@@ -100,13 +119,14 @@
   }
 
   .top {
-    padding: calc(env(safe-area-inset-top) + 0.5rem) 1rem 0.75rem;
+    padding: calc(env(safe-area-inset-top) + 2rem) 1.5rem 0.75rem;
   }
 
   .heading {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    margin-bottom: 0.75rem;
   }
 
   h2,
@@ -121,10 +141,16 @@
     font-stretch: 120%;
   }
 
+  h2:focus {
+    outline: none;
+  }
+
   .close {
     min-height: 2.75rem;
-    text-decoration: underline;
-    text-underline-offset: 0.25em;
+    padding-inline: 1.125rem;
+    border: 2px solid currentColor;
+    border-radius: 999px;
+    font-weight: 750;
   }
 
   input {
@@ -148,7 +174,7 @@
     flex: 1;
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding: 0 1rem calc(env(safe-area-inset-bottom) + 1rem);
+    padding: 0 1.5rem calc(env(safe-area-inset-bottom) + 1rem);
   }
 
   h3 {
@@ -165,12 +191,32 @@
   li button {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
+    gap: 0.75rem;
     width: 100%;
-    min-height: 2.75rem;
+    padding-block: 0.375rem;
     border-bottom: 1px solid rgb(255 255 255 / 0.16);
     text-align: left;
+  }
+
+  /* Le dégradé reste visible hors ligne ou sans pochette. */
+  .cover {
+    flex: none;
+    width: 3rem;
+    height: 3rem;
+    overflow: hidden;
+    border-radius: 0.375rem;
+    background: linear-gradient(135deg, var(--fuchsia), var(--violet) 55%, var(--cyan));
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .title {
+    flex: 1;
   }
 
   .tuning {

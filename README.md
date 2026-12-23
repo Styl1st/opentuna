@@ -18,6 +18,8 @@ Pour en ajouter un, ajouter une ligne dans `src/lib/tunings.ts`.
 
 Choisir un morceau met directement son accordage. La liste est dans `src/lib/songs.ts`. Un morceau y entre si son accordage est donné par le jeu Rocksmith ([liste sur Wikipédia](https://en.wikipedia.org/wiki/List_of_downloadable_songs_for_Rocksmith)) ou par deux sources concordantes.
 
+Les pochettes viennent de [Cover Art Archive](https://coverartarchive.org) : le navigateur les charge depuis ce site quand la liste est ouverte. Après avoir ajouté un morceau, `npm run covers` cherche la sienne et complète `src/lib/covers.json`. Les pochettes restent la propriété de leurs auteurs.
+
 ## Développement
 
 Il faut Node.js 22.

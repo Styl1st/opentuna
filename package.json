@@ -9,7 +9,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "check": "svelte-check --tsconfig ./tsconfig.json",
-    "test": "vitest run"
+    "test": "vitest run",
+    "covers": "node scripts/covers.ts"
   },
   "dependencies": {
     "@fontsource-variable/anybody": "^5.3.1",
