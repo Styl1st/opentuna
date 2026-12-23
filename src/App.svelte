@@ -21,6 +21,7 @@
 
   const reading = $derived(tuner.reading)
   const target = $derived(reading && tuner.strings[reading.string])
+  const tuned = $derived(reading !== null && tuner.tuned[reading.string])
 
   function selectTuning(id: string) {
     tuning = findTuning(id)
@@ -106,7 +107,8 @@
       </div>
 
       <StringView
-        cents={reading?.cents ?? 0}
+        {reading}
+        {tuned}
         sounding={tuner.sounding}
         thickness={reading ? 9 - reading.string * 1.2 : 5}
       />
@@ -121,7 +123,7 @@
           <Guidance
             {reading}
             target={target?.label ?? ''}
-            tuned={reading ? tuner.tuned[reading.string] : false}
+            {tuned}
             allTuned={tuner.tuned.every(Boolean)}
           />
         {/if}
@@ -203,7 +205,7 @@
   .readout {
     display: grid;
     place-items: end center;
-    height: clamp(4.5rem, 16dvh, 13rem);
+    height: clamp(4rem, 13dvh, 11rem);
   }
 
   .note,
@@ -214,7 +216,7 @@
   }
 
   .note {
-    font-size: clamp(4.5rem, 16dvh, 13rem);
+    font-size: clamp(4rem, 13dvh, 11rem);
   }
 
   .tuning-name {
@@ -222,7 +224,7 @@
   }
 
   .message {
-    min-height: 5.75rem;
+    min-height: 4.75rem;
     padding-inline: 1rem;
   }
 
