@@ -622,5 +622,641 @@
   "Led Zeppelin, White Summer": {
     "audio": "AudioPreview221/v4/e6/a5/c5/e6a5c5d2-7182-c89e-4452-eff69792cc52/mzaf_65457274086418449.plus.aac.p.m4a",
     "track": "1133358700?i=1133359025"
+  },
+  "Linkin Park, Bleed It Out": {
+    "audio": "AudioPreview221/v4/a1/89/a1/a189a115-e0b2-e2c9-5ab0-78a589d2ba3a/mzaf_15241073222732707744.plus.aac.p.m4a",
+    "track": "1622310678?i=1622311179"
+  },
+  "Linkin Park, Don't Stay": {
+    "audio": "AudioPreview221/v4/c7/2c/77/c72c775b-a9d8-8d93-e329-ca48051669bb/mzaf_16868503051237707265.plus.aac.p.m4a",
+    "track": "590423275?i=590423281"
+  },
+  "Linkin Park, In the End": {
+    "audio": "AudioPreview211/v4/0c/ad/c0/0cadc05e-846a-b090-c7e9-6017df2e0ab5/mzaf_1775739195432502696.plus.aac.p.m4a",
+    "track": "528436018?i=528437613"
+  },
+  "Linkin Park, What I've Done": {
+    "audio": "AudioPreview221/v4/95/90/94/959094df-bf3e-6204-5b97-5cbc4c6242b2/mzaf_7071906531654724628.plus.aac.p.m4a",
+    "track": "590427297?i=590427450"
+  },
+  "Lynyrd Skynyrd, Simple Man": {
+    "audio": "AudioPreview211/v4/43/3c/47/433c475a-c6e2-600a-c056-dfdf8003fddf/mzaf_15232046890087309380.plus.aac.p.m4a",
+    "track": "1440838012?i=1440838314"
+  },
+  "Machine Head, Davidian": {
+    "audio": "AudioPreview211/v4/02/51/aa/0251aabd-68be-b306-354d-59d1ba8073d8/mzaf_8321850448827334924.plus.aac.p.m4a",
+    "track": "214477654?i=214477655"
+  },
+  "Machine Head, Locust": {
+    "audio": "AudioPreview115/v4/b3/39/be/b339bed9-3af5-8d49-489d-f7bae9899b85/mzaf_8408571998991508233.plus.aac.p.m4a",
+    "track": "457099719?i=457099734"
+  },
+  "Mastodon, Black Tongue": {
+    "audio": "AudioPreview211/v4/4d/66/3d/4d663dc0-a378-263f-eb56-349f0a7c7fb9/mzaf_11429593480030257147.plus.aac.p.m4a",
+    "track": "1217498224?i=1217498562"
+  },
+  "Mastodon, Blood and Thunder": {
+    "audio": "AudioPreview211/v4/69/04/03/6904030e-ce1e-4448-65ba-298153f3b125/mzaf_14876945480175066529.plus.aac.p.m4a",
+    "track": "65923490?i=65922935"
+  },
+  "Mastodon, Colony of Birchmen": {
+    "audio": "AudioPreview221/v4/42/c6/0e/42c60e5e-3b90-619e-a0bf-26efcd9c4291/mzaf_9426019921718239742.plus.aac.p.m4a",
+    "track": "1217503029?i=1217504049"
+  },
+  "Mastodon, Oblivion": {
+    "audio": "AudioPreview221/v4/f9/5a/13/f95a134a-f32e-00a0-cb08-be324f0982db/mzaf_8620458742760952863.plus.aac.p.m4a",
+    "track": "1218344932?i=1218346021"
+  },
+  "Matchbox Twenty, Push": {
+    "audio": "AudioPreview211/v4/5b/0e/a0/5b0ea0ab-1105-615c-96b7-cb00d9799fd3/mzaf_4223696966788393692.plus.aac.p.m4a",
+    "track": "580695794?i=580695853"
+  },
+  "Megadeth, À tout le monde": {
+    "audio": "AudioPreview221/v4/eb/e0/f2/ebe0f258-94ec-fa31-5bff-40115d940c06/mzaf_16930931113950303474.plus.aac.p.m4a",
+    "track": "723943316?i=723943371"
+  },
+  "Metallica, All Nightmare Long": {
+    "audio": "AudioPreview221/v4/bc/ca/32/bcca3275-166f-639f-8d38-7de47003cb21/mzaf_17417863032544257520.plus.aac.p.m4a",
+    "track": "1440736279?i=1440736289"
+  },
+  "Metallica, Frantic": {
+    "audio": "AudioPreview221/v4/a4/57/2c/a4572c27-0992-cf5d-054f-8f38c11d12a4/mzaf_11980977299387701017.plus.aac.p.m4a",
+    "track": "1440844088?i=1440844090"
+  },
+  "Metallica, Sad but True": {
+    "audio": "AudioPreview211/v4/c1/e2/a1/c1e2a179-4031-47b0-12d3-523e538a6bab/mzaf_14514653224158810230.plus.aac.p.m4a",
+    "track": "1571968136?i=1571968526"
+  },
+  "Metallica, Some Kind of Monster": {
+    "audio": "AudioPreview211/v4/37/46/ad/3746adb2-7098-063e-bdc8-2b12a90dfc40/mzaf_2060823969338688804.plus.aac.p.m4a",
+    "track": "1442868749?i=1442868910"
+  },
+  "Metallica, Whiskey in the Jar": {
+    "audio": "AudioPreview221/v4/64/3c/26/643c2634-e6b2-600e-8fc1-43454470e71a/mzaf_9471295629830091716.plus.aac.p.m4a",
+    "track": "1440857173?i=1440857603"
+  },
+  "Monster Truck, Sweet Mountain River": {
+    "audio": "AudioPreview221/v4/ef/ee/68/efee6842-76ec-58f3-7ec2-be06cac9a90a/mzaf_11246325951380818467.plus.aac.p.m4a",
+    "track": "1781683897?i=1781684449"
+  },
+  "Morbid Angel, Immortal Rites": {
+    "audio": "AudioPreview221/v4/bc/fa/58/bcfa5885-cb8d-a29f-1ed9-2895e18943b2/mzaf_11326697227266304788.plus.aac.p.m4a",
+    "track": "63616899?i=63616703"
+  },
+  "Motionless in White, Abigail": {
+    "audio": "AudioPreview221/v4/d6/ae/ae/d6aeaef9-91f7-8b69-4837-d6fe26fdac98/mzaf_8531751738001934153.plus.aac.p.m4a",
+    "track": "1533360194?i=1533360202"
+  },
+  "Mötley Crüe, Dr. Feelgood": {
+    "audio": "AudioPreview221/v4/91/04/26/9104268e-b4d5-59fe-e717-939face975d7/mzaf_16946934711976089335.plus.aac.p.m4a",
+    "track": "1606705586?i=1606705595"
+  },
+  "Mötley Crüe, Kickstart My Heart": {
+    "audio": "AudioPreview211/v4/a0/13/e1/a013e1f0-f723-c8bf-b56d-99613bb92277/mzaf_4127770635862937821.plus.aac.p.m4a",
+    "track": "1764395673?i=1764396024"
+  },
+  "Motörhead, Ace of Spades": {
+    "audio": "AudioPreview211/v4/c9/92/05/c992051c-dc1e-eed5-b153-3bd6d9c5d581/mzaf_12000067792525113010.plus.aac.p.m4a",
+    "track": "1439442940?i=1439443121"
+  },
+  "Motörhead, Killed by Death": {
+    "audio": "AudioPreview221/v4/58/cc/14/58cc14c5-b7ee-b416-3e56-bd453a25d4f5/mzaf_6948045489051813652.plus.aac.p.m4a",
+    "track": "1616541561?i=1616541564"
+  },
+  "Mumford & Sons, The Cave": {
+    "audio": "AudioPreview221/v4/34/9a/6d/349a6d8e-a0aa-7847-5406-cbc1ab89b52b/mzaf_7759439877913572890.plus.aac.p.m4a",
+    "track": "1445835961?i=1445836073"
+  },
+  "Muse, New Born": {
+    "audio": "AudioPreview221/v4/07/db/f7/07dbf787-d935-7c53-77b5-ee41678de33e/mzaf_9139874421014012463.plus.aac.p.m4a",
+    "track": "992088658?i=992088659"
+  },
+  "Muse, Stockholm Syndrome": {
+    "audio": "AudioPreview221/v4/d3/92/d5/d392d56e-9842-74ab-32c9-42dd765a7123/mzaf_4832298525087124170.plus.aac.p.m4a",
+    "track": "1716096819?i=1716096825"
+  },
+  "Muse, Unnatural Selection": {
+    "audio": "AudioPreview221/v4/d7/f0/8d/d7f08d57-31e2-3010-3677-b5915e654fc0/mzaf_3133719225217813546.plus.aac.p.m4a",
+    "track": "991509751?i=991509855"
+  },
+  "Neil Young, Harvest Moon": {
+    "audio": "AudioPreview211/v4/ba/60/df/ba60df57-27f2-777b-c159-67ff58b578b1/mzaf_6899832247827597206.plus.aac.p.m4a",
+    "track": "72796976?i=72796838"
+  },
+  "Nickelback, Animals": {
+    "audio": "AudioPreview211/v4/70/0f/93/700f93d3-87c4-4664-5840-761c52de2309/mzaf_1418703765633548074.plus.aac.p.m4a",
+    "track": "214403406?i=214403502"
+  },
+  "Nickelback, Bottoms Up": {
+    "audio": "AudioPreview211/v4/41/ca/3b/41ca3b56-229b-d97c-0430-1f4399d6e725/mzaf_17675755023966943724.plus.aac.p.m4a",
+    "track": "469259202?i=469259205"
+  },
+  "Nickelback, Feed the Machine": {
+    "audio": "AudioPreview211/v4/77/77/93/77779323-974a-1e52-97b7-19814b6975cf/mzaf_10052356899875883055.plus.aac.p.m4a",
+    "track": "1234838372?i=1234838375"
+  },
+  "Nickelback, How You Remind Me": {
+    "audio": "AudioPreview211/v4/d6/78/c0/d678c02d-d360-84e1-dd74-8adee10e78d1/mzaf_4813496942571838721.plus.aac.p.m4a",
+    "track": "719617041?i=719617242"
+  },
+  "Nirvana, All Apologies": {
+    "audio": "AudioPreview211/v4/09/af/91/09af9163-f85a-b85d-d638-71f442a65e2c/mzaf_15732394013627380669.plus.aac.p.m4a",
+    "track": "1440858699?i=1440859612"
+  },
+  "Nirvana, Blew": {
+    "audio": "AudioPreview211/v4/66/84/bc/6684bc3e-5489-790c-3d7a-34077958a521/mzaf_3328555961553098218.plus.aac.p.m4a",
+    "track": "669728060?i=669728223"
+  },
+  "Nirvana, Come as You Are": {
+    "audio": "AudioPreview221/v4/88/55/17/88551793-f12c-c809-2657-bea5256c7aa0/mzaf_4166033993768096448.plus.aac.p.m4a",
+    "track": "1440783617?i=1440783636"
+  },
+  "Nirvana, Heart-Shaped Box": {
+    "audio": "AudioPreview221/v4/41/26/6c/41266c3e-f43d-aea7-fe4d-a2d917fff4df/mzaf_16089707310186825136.plus.aac.p.m4a",
+    "track": "1413920644?i=1413921237"
+  },
+  "Nirvana, Negative Creep": {
+    "audio": "AudioPreview211/v4/00/7d/a6/007da6bf-6d86-7237-c86f-5a3828fcf7a4/mzaf_3243581910914977063.plus.aac.p.m4a",
+    "track": "669728060?i=669728249"
+  },
+  "Nirvana, On a Plain": {
+    "audio": "AudioPreview221/v4/3d/80/2f/3d802f94-7206-caca-1338-520e0ed9ba90/mzaf_14682969157588617929.plus.aac.p.m4a",
+    "track": "1440783617?i=1440783786"
+  },
+  "Nirvana, The Man Who Sold the World": {
+    "audio": "AudioPreview221/v4/e5/dd/7d/e5dd7db8-6b62-b4ff-f749-cdc5de368793/mzaf_17046380605655525749.plus.aac.p.m4a",
+    "track": "1440892370?i=1440892680"
+  },
+  "One Ok Rock, Liar": {
+    "audio": "AudioPreview211/v4/87/d9/36/87d936cc-94c6-9f30-3a0a-d5f06f118133/mzaf_282632502249865635.plus.aac.p.m4a",
+    "track": "1838917127?i=1838917138"
+  },
+  "One Ok Rock, No Scared": {
+    "audio": "AudioPreview221/v4/ec/86/af/ec86af27-9329-0cba-e327-16a4d8210c09/mzaf_1618945827039649980.plus.aac.p.m4a",
+    "track": "1838917940?i=1838917945"
+  },
+  "Opeth, Blackwater Park": {
+    "audio": "AudioPreview211/v4/7c/04/07/7c0407e5-a72d-3411-1eaa-65e8362b2727/mzaf_10930511820420135346.plus.aac.p.m4a",
+    "track": "268633375?i=268633570"
+  },
+  "Opeth, Demon of the Fall": {
+    "audio": "AudioPreview211/v4/5c/ee/3a/5cee3a3c-7418-8f8e-e69d-c8a3bc2d3ead/mzaf_17544742426886959236.plus.aac.p.m4a",
+    "track": "1660440156?i=1660441518"
+  },
+  "Ozzy Osbourne, I Don't Wanna Stop": {
+    "audio": "AudioPreview221/v4/55/fc/0b/55fc0ba5-d50a-96cc-83f3-36bb2f07b101/mzaf_3669004916457417589.plus.aac.p.m4a",
+    "track": "918832275?i=918832277"
+  },
+  "P.O.D., Alive": {
+    "audio": "AudioPreview211/v4/97/b4/2d/97b42d25-01e6-777d-0d70-928cfc9e2de3/mzaf_668821723123141113.plus.aac.p.m4a",
+    "track": "204672411?i=204672782"
+  },
+  "P.O.D., Boom": {
+    "audio": "AudioPreview211/v4/5d/7b/66/5d7b6604-9008-a18c-2063-707cee10ef07/mzaf_1993766956860323604.plus.aac.p.m4a",
+    "track": "300206574?i=300206617"
+  },
+  "P.O.D., Youth of the Nation": {
+    "audio": "AudioPreview211/v4/ee/95/b8/ee95b87e-20ac-60ab-6a1d-715252f13dcb/mzaf_10039400424247582700.plus.aac.p.m4a",
+    "track": "300206574?i=300206618"
+  },
+  "Panic! at the Disco, Nine in the Afternoon": {
+    "audio": "AudioPreview211/v4/5f/22/ab/5f22abae-4f59-3588-8678-3a1bd14080b4/mzaf_12021317760071612134.plus.aac.p.m4a",
+    "track": "275965231?i=275965256"
+  },
+  "Pantera, 5 Minutes Alone": {
+    "audio": "AudioPreview221/v4/68/42/b1/6842b196-d4bd-913d-00f1-c5ae4a1c885a/mzaf_9365013175261991086.plus.aac.p.m4a",
+    "track": "838351582?i=838351645"
+  },
+  "Papa Roach, Getting Away with Murder": {
+    "audio": "AudioPreview221/v4/1d/ce/1b/1dce1bd3-ed13-1bfc-7bc2-ab7537e9913e/mzaf_20068346601374176.plus.aac.p.m4a",
+    "track": "1440827346?i=1440827603"
+  },
+  "Papa Roach, Last Resort": {
+    "audio": "AudioPreview211/v4/9e/ec/cb/9eeccb3f-4841-11c3-c41f-6da7fa6fffb9/mzaf_7791496244830273981.plus.aac.p.m4a",
+    "track": "1492001879?i=1492001883"
+  },
+  "Papa Roach, Scars": {
+    "audio": "AudioPreview221/v4/1d/60/9b/1d609bc5-679e-2678-0dd3-82af83ee1f7b/mzaf_16475864356690405785.plus.aac.p.m4a",
+    "track": "1440797104?i=1440797395"
+  },
+  "Paramore, Ain't It Fun": {
+    "audio": "AudioPreview221/v4/ec/31/ef/ec31ef9a-edc9-94cf-0da1-7bf6b190040d/mzaf_14612224897763576912.plus.aac.p.m4a",
+    "track": "942088604?i=942088611"
+  },
+  "Paramore, Crushcrushcrush": {
+    "audio": "AudioPreview211/v4/01/af/52/01af525d-c75e-9979-4af6-9e51f8e9784d/mzaf_15818709860381541858.plus.aac.p.m4a",
+    "track": "604804755?i=604804767"
+  },
+  "Paramore, Decode": {
+    "audio": "AudioPreview221/v4/1a/08/29/1a082998-f2c8-1898-f1ba-63aa8da8f760/mzaf_9451815657975401392.plus.aac.p.m4a",
+    "track": "610141873?i=610142323"
+  },
+  "Paramore, Misery Business": {
+    "audio": "AudioPreview211/v4/36/45/e1/3645e1cb-e076-4c5a-606f-5099f3ac686c/mzaf_1349667424240188322.plus.aac.p.m4a",
+    "track": "604804755?i=604804763"
+  },
+  "Paramore, Now": {
+    "audio": "AudioPreview221/v4/94/30/ef/9430ef19-ade2-87b7-b756-db400b4e5bf4/mzaf_1642555421116268849.plus.aac.p.m4a",
+    "track": "594537262?i=594537662"
+  },
+  "Paramore, Pressure": {
+    "audio": "AudioPreview211/v4/fa/31/c5/fa31c5c9-f1a2-19dc-145a-4488e94ec48f/mzaf_2834728625622107050.plus.aac.p.m4a",
+    "track": "606661046?i=606661205"
+  },
+  "Paramore, Still Into You": {
+    "audio": "AudioPreview221/v4/19/fb/e7/19fbe708-2cc7-2e26-45ea-cee52cc14d4d/mzaf_17151757662078839688.plus.aac.p.m4a",
+    "track": "942088604?i=942088614"
+  },
+  "Parkway Drive, Carrion": {
+    "audio": "AudioPreview115/v4/d4/18/56/d4185611-5e51-6d2c-b8be-2be0f74d2388/mzaf_9855978833592477511.plus.aac.p.m4a",
+    "track": "1485043733?i=1485044109"
+  },
+  "Parkway Drive, Wild Eyes": {
+    "audio": "AudioPreview221/v4/e8/63/f4/e863f429-ac5d-52e6-39e5-a08d0b2e41e8/mzaf_3746845295786674340.plus.aac.p.m4a",
+    "track": "1485057039?i=1485057043"
+  },
+  "Pierce the Veil, Hell Above": {
+    "audio": "AudioPreview211/v4/df/c6/96/dfc696ef-14a8-6ad0-004f-3ce1f35c889b/mzaf_13328976813250098992.plus.aac.p.m4a",
+    "track": "917680020?i=917680031"
+  },
+  "Poison, Every Rose Has Its Thorn": {
+    "audio": "AudioPreview115/v4/a6/74/1f/a6741f5e-79a0-72de-a3ac-e2da91e57094/mzaf_2988243601836838519.plus.aac.p.m4a",
+    "track": "724189223?i=724189328"
+  },
+  "Poison, Fallen Angel": {
+    "audio": "AudioPreview221/v4/4b/b4/5c/4bb45c76-11a4-30aa-a8b3-b4356c9d0054/mzaf_5579488005869873363.plus.aac.p.m4a",
+    "track": "716552394?i=716552552"
+  },
+  "Poison, Nothin' but a Good Time": {
+    "audio": "AudioPreview221/v4/28/59/41/2859417d-9140-4f84-fcff-d3e3036dc208/mzaf_341885336201222272.plus.aac.p.m4a",
+    "track": "715750234?i=715750548"
+  },
+  "Poison, Talk Dirty to Me": {
+    "audio": "AudioPreview211/v4/6c/e4/25/6ce4251c-c870-26ad-ae86-4b5b0a1bb141/mzaf_494416968874954483.plus.aac.p.m4a",
+    "track": "1442860958?i=1442861333"
+  },
+  "Queen, Fat Bottomed Girls": {
+    "audio": "AudioPreview211/v4/de/b4/43/deb443db-133d-55ca-e82d-ac5f3cd09e67/mzaf_12611196228735979575.plus.aac.p.m4a",
+    "track": "6781080933?i=6781080937"
+  },
+  "Queens of the Stone Age, Feet Don't Fail Me": {
+    "audio": "AudioPreview211/v4/2e/26/36/2e263659-6ebc-c9e7-e7b3-f1ba34db8836/mzaf_3557216397419951382.plus.aac.p.m4a",
+    "track": "1586488985?i=1586489497"
+  },
+  "Queensrÿche, I Don't Believe in Love": {
+    "audio": "AudioPreview221/v4/ee/ca/3d/eeca3d01-9aa0-b418-ff7b-906424e41eaa/mzaf_14118592134684849428.plus.aac.p.m4a",
+    "track": "715912112?i=715912305"
+  },
+  "R.E.M., Überlin": {
+    "audio": "AudioPreview211/v4/49/d4/72/49d47213-0007-1a71-640f-7f5e0460147d/mzaf_10929894007237514373.plus.aac.p.m4a",
+    "track": "1440943959?i=1440944292"
+  },
+  "Radiohead, Bodysnatchers": {
+    "audio": "AudioPreview221/v4/e4/2a/01/e42a018f-ec7b-e7fa-5034-6050d339a5ef/mzaf_5464120641250363278.plus.aac.p.m4a",
+    "track": "1109714933?i=1109715161"
+  },
+  "Radiohead, The Numbers": {
+    "audio": "AudioPreview211/v4/fd/a8/31/fda831a9-f11b-af1b-21fd-1c1fb881d4d9/mzaf_17079786237157142043.plus.aac.p.m4a",
+    "track": "1111577743?i=1111578064"
+  },
+  "Rage Against the Machine, Bulls on Parade": {
+    "audio": "AudioPreview221/v4/27/b9/7d/27b97dbf-fe4f-722f-b848-2dde739b3455/mzaf_14103596349627131333.plus.aac.p.m4a",
+    "track": "1536376019?i=1536376398"
+  },
+  "Rage Against the Machine, Killing in the Name": {
+    "audio": "AudioPreview211/v4/c6/85/60/c6856003-2927-215d-a9dd-e890581e4df5/mzaf_18409875746036415891.plus.aac.p.m4a",
+    "track": "1536376019?i=1536376399"
+  },
+  "Rage Against the Machine, Maggie's Farm": {
+    "audio": "AudioPreview221/v4/83/b0/55/83b05529-79ae-fcf2-c5d0-b2e79a163f3a/mzaf_10565208032044123014.plus.aac.p.m4a",
+    "track": "269457897?i=269458197"
+  },
+  "Rage Against the Machine, Renegades of Funk": {
+    "audio": "AudioPreview221/v4/42/ec/51/42ec51b6-3244-379c-cb27-6213c505d123/mzaf_10135502344895762362.plus.aac.p.m4a",
+    "track": "269457897?i=269457995"
+  },
+  "Rage Against the Machine, Take the Power Back": {
+    "audio": "AudioPreview112/v4/e0/b8/fc/e0b8fc23-99ff-2f91-a10f-033fc235490b/mzaf_17905681635269430778.plus.aac.p.m4a",
+    "track": "1633305862?i=1633305884"
+  },
+  "Rammstein, Du hast": {
+    "audio": "AudioPreview211/v4/5a/75/08/5a7508ee-f167-37aa-3b1a-7c63db8cb450/mzaf_11938743806268466326.plus.aac.p.m4a",
+    "track": "1390562159?i=1390562691"
+  },
+  "Rammstein, Feuer und Wasser": {
+    "audio": "AudioPreview221/v4/36/e0/98/36e09891-3a48-3774-b1b5-775d8a51b887/mzaf_9795868745446821201.plus.aac.p.m4a",
+    "track": "1440785589?i=1440786664"
+  },
+  "Rammstein, Sonne": {
+    "audio": "AudioPreview211/v4/58/89/be/5889beee-3248-8e1f-bb77-98fb0dd7998b/mzaf_18321568262675482928.plus.aac.p.m4a",
+    "track": "1440770702?i=1440771250"
+  },
+  "Ratt, Lay It Down": {
+    "audio": "AudioPreview211/v4/f1/93/be/f193be2d-0707-6fc8-8ef9-72addbe86e59/mzaf_14083319876083723481.plus.aac.p.m4a",
+    "track": "1727216760?i=1727217036"
+  },
+  "Ratt, Round and Round": {
+    "audio": "AudioPreview211/v4/ac/7c/6b/ac7c6b76-414c-dde3-c1da-221fe2edffaa/mzaf_16054470159035128962.plus.aac.p.m4a",
+    "track": "1727314446?i=1727314454"
+  },
+  "Red, Pieces": {
+    "audio": "AudioPreview221/v4/7c/9b/6d/7c9b6d36-70a5-f23b-34e5-8f2a543986b8/mzaf_6634403979048295093.plus.aac.p.m4a",
+    "track": "373429738?i=373429795"
+  },
+  "Red Fang, Wires": {
+    "audio": "AudioPreview211/v4/73/0b/69/730b69fd-edf2-767d-c717-72f62ee15c05/mzaf_12520638128469424216.plus.aac.p.m4a",
+    "track": "421239880?i=421239892"
+  },
+  "Rise Against, Give It All": {
+    "audio": "AudioPreview211/v4/3d/8f/a1/3d8fa1d6-6bc6-1d92-e32d-fe9e1e602dba/mzaf_5676668470152272191.plus.aac.p.m4a",
+    "track": "1440856060?i=1440856599"
+  },
+  "Rise Against, Make It Stop": {
+    "audio": "AudioPreview221/v4/25/b7/84/25b784d7-478f-88ea-dce1-850229c0c726/mzaf_15237005741976238821.plus.aac.p.m4a",
+    "track": "1440856060?i=1440856371"
+  },
+  "Rise Against, Prayer of the Refugee": {
+    "audio": "AudioPreview221/v4/d4/3f/f4/d43ff43e-c2b6-9518-4792-01bc9cb112ea/mzaf_6505929879306881962.plus.aac.p.m4a",
+    "track": "1442309212?i=1442309475"
+  },
+  "Rise Against, Satellite": {
+    "audio": "AudioPreview221/v4/ab/9e/be/ab9ebea3-05b1-01c4-0788-77601b2010c7/mzaf_10088178796959823541.plus.aac.p.m4a",
+    "track": "1440859030?i=1440859529"
+  },
+  "Rise Against, Savior": {
+    "audio": "AudioPreview211/v4/93/ef/1d/93ef1d87-a8e2-0282-15c7-4007fd859bda/mzaf_11702979724711973692.plus.aac.p.m4a",
+    "track": "1440851524?i=1440852127"
+  },
+  "Rise Against, Swing Life Away": {
+    "audio": "AudioPreview221/v4/00/e8/6c/00e86c51-a417-610e-a32c-d7b681f82c5e/mzaf_6986232739560871869.plus.aac.p.m4a",
+    "track": "1440856060?i=1440856608"
+  },
+  "Rise Against, The Good Left Undone": {
+    "audio": "AudioPreview211/v4/cd/a0/e6/cda0e65d-0f6a-545a-6f23-92222bb0154f/mzaf_1062062162059442440.plus.aac.p.m4a",
+    "track": "1442309212?i=1442309492"
+  },
+  "Royal Blood, Out of the Black": {
+    "audio": "AudioPreview221/v4/d6/e0/bc/d6e0bcb3-f29d-9be2-ef65-544a95e68ad2/mzaf_14398396502843708011.plus.aac.p.m4a",
+    "track": "1225275168?i=1225275581"
+  },
+  "Seether, Broken": {
+    "audio": "AudioPreview211/v4/09/52/5f/09525fa6-241a-66ae-ad7d-e215b875f97e/mzaf_11648430818826919006.plus.aac.p.m4a",
+    "track": "1440651857?i=1440652013"
+  },
+  "Seether, Careless Whisper": {
+    "audio": "AudioPreview211/v4/e6/8d/92/e68d92f0-7687-2cfc-f450-ccfcc6b87b23/mzaf_7703549450683556738.plus.aac.p.m4a",
+    "track": "1440746793?i=1440747693"
+  },
+  "Seether, Fake It": {
+    "audio": "AudioPreview221/v4/3a/2e/0e/3a2e0e13-367f-9022-60d9-60619c2d8024/mzaf_16012510574583480911.plus.aac.p.m4a",
+    "track": "6814611680?i=6814611698"
+  },
+  "Seether, Remedy": {
+    "audio": "AudioPreview211/v4/fb/00/72/fb0072d7-4e46-5120-36b9-ad5f6f1cedb3/mzaf_10021883988878937498.plus.aac.p.m4a",
+    "track": "1440645695?i=1440645699"
+  },
+  "Sepultura, Refuse/Resist": {
+    "audio": "AudioPreview125/v4/f4/9d/2e/f49d2e65-d7a6-4e9e-d583-ec446b0266b9/mzaf_9782811390973583411.plus.aac.p.m4a",
+    "track": "214476092?i=214476489"
+  },
+  "Sevendust, Black": {
+    "audio": "AudioPreview221/v4/90/5d/cb/905dcb19-fe08-14f6-77e8-d88f6b8679ea/mzaf_6044075047301622771.plus.aac.p.m4a",
+    "track": "151971965?i=151971966"
+  },
+  "Sevendust, Praise": {
+    "audio": "AudioPreview115/v4/f0/07/98/f0079883-4b91-871e-7c4c-4f718780ed53/mzaf_17858034158297879807.plus.aac.p.m4a",
+    "track": "311287762?i=311287870"
+  },
+  "Shinedown, Bully": {
+    "audio": "AudioPreview211/v4/99/f6/f5/99f6f591-6f68-aa72-fec9-987a0c8ffb71/mzaf_6495442411942299392.plus.aac.p.m4a",
+    "track": "499945669?i=499945671"
+  },
+  "Shinedown, Enemies": {
+    "audio": "AudioPreview221/v4/0b/cc/9f/0bcc9fb1-9488-2c0a-6dbf-b9f097a700f0/mzaf_588250036411355443.plus.aac.p.m4a",
+    "track": "499945669?i=499945674"
+  },
+  "Shinedown, Sound of Madness": {
+    "audio": "AudioPreview221/v4/ee/01/fa/ee01fa72-f494-dffd-fb91-e2772d71d5fc/mzaf_17566539985559540262.plus.aac.p.m4a",
+    "track": "279812117?i=279812223"
+  },
+  "Silverstein, Bleeds No More": {
+    "audio": "AudioPreview221/v4/83/be/b2/83beb24d-5063-c2a8-0917-8ecddc780dfa/mzaf_5768941360382743620.plus.aac.p.m4a",
+    "track": "1558593703?i=1558594055"
+  },
+  "Silverstein, Smashed into Pieces": {
+    "audio": "AudioPreview221/v4/e2/8f/a2/e28fa229-43fd-4e1d-3e9d-9d0732871e75/mzaf_14638084147371542860.plus.aac.p.m4a",
+    "track": "1558593703?i=1558593721"
+  },
+  "Sixx:A.M., Life Is Beautiful": {
+    "audio": "AudioPreview221/v4/92/e2/2a/92e22a33-7426-d7e3-c158-82947d142584/mzaf_15540850985307305324.plus.aac.p.m4a",
+    "track": "1694758739?i=1694758742"
+  },
+  "Sixx:A.M., This Is Gonna Hurt": {
+    "audio": "AudioPreview211/v4/30/fa/df/30fadf07-c70c-954b-9f1d-7c448a2dc197/mzaf_3572649518557977453.plus.aac.p.m4a",
+    "track": "1695705025?i=1695705029"
+  },
+  "Skid Row, Slave to the Grind": {
+    "audio": "AudioPreview221/v4/c8/1f/7c/c81f7cb6-de3f-a4cc-a117-8c6e06847cbf/mzaf_13545775330041809341.plus.aac.p.m4a",
+    "track": "1727313193?i=1727313677"
+  },
+  "Skillet, Awake and Alive": {
+    "audio": "AudioPreview221/v4/87/56/26/87562674-4b49-9324-e1b4-ee33e229dd8e/mzaf_5341999900321607538.plus.aac.p.m4a",
+    "track": "920582396?i=920582412"
+  },
+  "Skillet, Hero": {
+    "audio": "AudioPreview211/v4/eb/84/d7/eb84d7fe-14a1-ba10-476f-f025ff98301b/mzaf_15100059125285552825.plus.aac.p.m4a",
+    "track": "326077729?i=326077731"
+  },
+  "Skillet, Monster": {
+    "audio": "AudioPreview221/v4/78/a1/3a/78a13a89-c61f-4bd9-5b17-57f181d741ee/mzaf_991038103772197854.plus.aac.p.m4a",
+    "track": "326077729?i=326077732"
+  },
+  "Slash, Anastasia": {
+    "audio": "AudioPreview211/v4/bd/af/87/bdaf8712-6fff-bdc3-0888-30483dba2b5c/mzaf_17861506799444737799.plus.aac.p.m4a",
+    "track": "519679185?i=519679216"
+  },
+  "Slash, You're a Lie": {
+    "audio": "AudioPreview221/v4/82/e2/b1/82e2b194-59cb-df60-00d2-da9a366dd23e/mzaf_16244379448975056084.plus.aac.p.m4a",
+    "track": "509457490?i=509457496"
+  },
+  "Slayer, Angel of Death": {
+    "audio": "AudioPreview211/v4/59/8e/7b/598e7b0a-40ee-1ec6-c14b-19122b852680/mzaf_5246108568578987004.plus.aac.p.m4a",
+    "track": "1733768895?i=1733769074"
+  },
+  "Slayer, Seasons in the Abyss": {
+    "audio": "AudioPreview221/v4/9b/84/73/9b8473dd-a38d-3f05-7fee-dda62a4ebe87/mzaf_10099897468557803542.plus.aac.p.m4a",
+    "track": "1440838326?i=1440839231"
+  },
+  "Slayer, War Ensemble": {
+    "audio": "AudioPreview221/v4/1d/37/2c/1d372c7c-287c-60c6-b50f-522a6737fa42/mzaf_15936437506212853760.plus.aac.p.m4a",
+    "track": "1440838326?i=1440838671"
+  },
+  "Sleater-Kinney, Dig Me Out": {
+    "audio": "AudioPreview211/v4/8e/62/c6/8e62c667-9e8b-227b-2390-0731795fc07a/mzaf_15886428036530405467.plus.aac.p.m4a",
+    "track": "906136610?i=906136613"
+  },
+  "Slipknot, Before I Forget": {
+    "audio": "AudioPreview221/v4/b6/a2/ee/b6a2ee99-479e-78cb-62e4-67c994a084d4/mzaf_10979826767627168825.plus.aac.p.m4a",
+    "track": "927736478?i=927736567"
+  },
+  "Slipknot, Duality": {
+    "audio": "AudioPreview221/v4/42/ef/db/42efdb9d-e4b3-6759-c118-3409c1afdb47/mzaf_9866069811142008918.plus.aac.p.m4a",
+    "track": "926184050?i=926184068"
+  },
+  "Social Distortion, Bad Luck": {
+    "audio": "AudioPreview221/v4/1a/99/ee/1a99ee10-39c0-7266-a55f-6ff8b480470b/mzaf_7221892019068040461.plus.aac.p.m4a",
+    "track": "185999965?i=186000061"
+  },
+  "Social Distortion, Story of My Life": {
+    "audio": "AudioPreview211/v4/59/b7/7f/59b77fd7-160f-722e-1019-cd24a937906d/mzaf_616989125466014211.plus.aac.p.m4a",
+    "track": "197984051?i=197984900"
+  },
+  "Soundgarden, Black Hole Sun": {
+    "audio": "AudioPreview211/v4/93/3a/b1/933ab128-cfac-b1f4-2542-62f955bf7ad7/mzaf_5473686799767912736.plus.aac.p.m4a",
+    "track": "1440811129?i=1440811686"
+  },
+  "Soundgarden, Jesus Christ Pose": {
+    "audio": "AudioPreview211/v4/65/8f/86/658f86c3-1b95-127d-a3a1-1665aaa9a793/mzaf_16068499435584022953.plus.aac.p.m4a",
+    "track": "1440885542?i=1440885689"
+  },
+  "Soundgarden, Outshined": {
+    "audio": "AudioPreview211/v4/68/c1/64/68c164b2-fba1-e350-2034-e96a74294ae8/mzaf_8044456447591507303.plus.aac.p.m4a",
+    "track": "1440885542?i=1440885678"
+  },
+  "Soundgarden, Spoonman": {
+    "audio": "AudioPreview211/v4/00/a1/d9/00a1d963-68c3-089b-680a-7ed024f67f5a/mzaf_12485382524434170658.plus.aac.p.m4a",
+    "track": "1440811129?i=1440811873"
+  },
+  "SR-71, Right Now": {
+    "audio": "AudioPreview211/v4/af/35/5f/af355feb-d7cc-4fe0-d908-10d0fd64c493/mzaf_1491292578396642873.plus.aac.p.m4a",
+    "track": "258612000?i=258612458"
+  },
+  "Stephen Stills, Treetop Flyer": {
+    "audio": "AudioPreview221/v4/12/64/01/126401fd-733c-ebee-e4cb-bac1695ce2f9/mzaf_1470001162133153452.plus.aac.p.m4a",
+    "track": "258902201?i=258902746"
+  },
+  "Steve Vai, Bad Horsie": {
+    "audio": "AudioPreview211/v4/8d/a5/e1/8da5e1e7-f623-3133-d544-42cac6e3e52c/mzaf_243958079398584997.plus.aac.p.m4a",
+    "track": "426326921?i=426326922"
+  },
+  "Stevie Ray Vaughan, Pride and Joy": {
+    "audio": "AudioPreview211/v4/a2/03/11/a2031113-e7ac-11c0-44df-d7352882e22e/mzaf_7965888651679911818.plus.aac.p.m4a",
+    "track": "589705315?i=589705829"
+  },
+  "Stevie Wonder, Superstition": {
+    "audio": "AudioPreview211/v4/59/4b/88/594b880c-4744-0510-775c-73d8b06567e8/mzaf_14855748840810986812.plus.aac.p.m4a",
+    "track": "1440808973?i=1440808985"
+  },
+  "Stone Sour, Bother": {
+    "audio": "AudioPreview211/v4/53/de/d6/53ded69e-5390-40ad-0244-b630f864669e/mzaf_9942577583586541120.plus.aac.p.m4a",
+    "track": "217522544?i=217523491"
+  },
+  "Stone Sour, Say You'll Haunt Me": {
+    "audio": "AudioPreview221/v4/79/63/4a/79634a2d-3c40-90bd-4bd7-4cb4d9a9e176/mzaf_16453868649704241031.plus.aac.p.m4a",
+    "track": "381876590?i=381876594"
+  },
+  "Stone Sour, Through Glass": {
+    "audio": "AudioPreview221/v4/f4/db/9f/f4db9fb7-2ca5-32d2-5b43-46ddb20ee8a7/mzaf_7404793054051110861.plus.aac.p.m4a",
+    "track": "214472963?i=214473041"
+  },
+  "Stone Temple Pilots, Between the Lines": {
+    "audio": "AudioPreview115/v4/97/ee/bb/97eebbf9-251d-6263-eb21-b5ff2c8eed49/mzaf_10391695903971738845.plus.aac.p.m4a",
+    "track": "371721895?i=371721942"
+  },
+  "Sum 41, Fat Lip": {
+    "audio": "AudioPreview221/v4/f6/10/1e/f6101eeb-9fec-6d42-667c-fea2159b1af0/mzaf_12311806999335391916.plus.aac.p.m4a",
+    "track": "1440763869?i=1440764303"
+  },
+  "Sum 41, We're All to Blame": {
+    "audio": "AudioPreview221/v4/8a/54/7c/8a547ce9-e8a9-b8f2-f7d7-2ae95596918a/mzaf_12508990646105679968.plus.aac.p.m4a",
+    "track": "1449911586?i=1449911839"
+  },
+  "System of a Down, Aerials": {
+    "audio": "AudioPreview211/v4/78/bd/a1/78bda13a-3c8d-7e87-823a-172f822f8c46/mzaf_14740145834583068522.plus.aac.p.m4a",
+    "track": "273714443?i=273714765"
+  },
+  "System of a Down, Chop Suey!": {
+    "audio": "AudioPreview211/v4/99/1f/74/991f74a5-0f17-bf20-7c10-7150ccb452de/mzaf_6639234409564144843.plus.aac.p.m4a",
+    "track": "273714443?i=273714640"
+  },
+  "System of a Down, Roulette": {
+    "audio": "AudioPreview221/v4/1b/31/32/1b3132a9-3255-86c1-6b67-b4ce91543133/mzaf_11772479515400756446.plus.aac.p.m4a",
+    "track": "193126473?i=193127568"
+  },
+  "System of a Down, Sugar": {
+    "audio": "AudioPreview211/v4/0d/e0/7f/0de07faf-eeca-b4e0-4b04-e1b9bd603015/mzaf_3951157157958921856.plus.aac.p.m4a",
+    "track": "158528551?i=158528586"
+  },
+  "System of a Down, Toxicity": {
+    "audio": "AudioPreview211/v4/36/cc/94/36cc9476-5cd9-8fae-ccf6-dda12ba7752b/mzaf_10926716890507690766.plus.aac.p.m4a",
+    "track": "273714443?i=273714713"
+  },
+  "Tame Impala, Elephant": {
+    "audio": "AudioPreview211/v4/a7/3a/0d/a73a0d52-0e88-c5d0-051c-f93909a7d2f6/mzaf_6138704619959495665.plus.aac.p.m4a",
+    "track": "1440825369?i=1440826312"
+  },
+  "Temple of the Dog, Hunger Strike": {
+    "audio": "AudioPreview221/v4/d2/aa/c9/d2aac925-4f38-8c48-3784-5c90edb0c087/mzaf_17883336474668658919.plus.aac.p.m4a",
+    "track": "1440657497?i=1440657642"
+  },
+  "Tenacious D, The Metal": {
+    "audio": "AudioPreview221/v4/21/e2/75/21e2754e-8c12-e614-0cf6-b3252d95a3d6/mzaf_14903195097515759576.plus.aac.p.m4a",
+    "track": "1005716201?i=1005716221"
+  },
+  "The Allman Brothers Band, Little Martha": {
+    "audio": "AudioPreview221/v4/ed/56/62/ed56621e-5e10-5d9e-fddc-766a4e59b762/mzaf_11697766253881188053.plus.aac.p.m4a",
+    "track": "1455533235?i=1455533593"
+  },
+  "The Beatles, Dear Prudence": {
+    "audio": "AudioPreview211/v4/67/e6/b1/67e6b144-5bab-33ef-ca80-4e00a90b1045/mzaf_5657385464291037677.plus.aac.p.m4a",
+    "track": "1441133180?i=1441133428"
+  },
+  "The Beatles, Yesterday": {
+    "audio": "AudioPreview221/v4/d1/69/2d/d1692d74-fe32-c676-7a1d-00deacae1644/mzaf_11316115358642175957.plus.aac.p.m4a",
+    "track": "1441164524?i=1441164805"
+  },
+  "The Black Crowes, She Talks to Angels": {
+    "audio": "AudioPreview211/v4/a9/2d/f8/a92df894-8bbf-3d72-d554-1011cf521c1d/mzaf_11600315379048174279.plus.aac.p.m4a",
+    "track": "1547308248?i=1547308258"
+  },
+  "The Black Keys, Black Door": {
+    "audio": "AudioPreview221/v4/f0/62/39/f06239cd-58f3-6a47-0d39-f5f6efef6cf3/mzaf_12108232557063298554.plus.aac.p.m4a",
+    "track": "1186098337?i=1186098395"
+  },
+  "The Devil Wears Prada, Outnumbered": {
+    "audio": "AudioPreview125/v4/8e/ad/c6/8eadc6f4-4b57-1993-4194-635c76ad7e62/mzaf_16991428947334796000.plus.aac.p.m4a",
+    "track": "384717567?i=384717573"
+  },
+  "The Ghost Inside, White Light": {
+    "audio": "AudioPreview211/v4/fb/9f/04/fb9f040a-7729-e642-06de-0e6698e9d6fe/mzaf_10536361425678574375.plus.aac.p.m4a",
+    "track": "1485004776?i=1485004788"
+  },
+  "The Red Jumpsuit Apparatus, Face Down": {
+    "audio": "AudioPreview211/v4/f0/00/97/f000979f-6d8b-35a4-3ae1-3da535bf1228/mzaf_9923267181926169541.plus.aac.p.m4a",
+    "track": "806224598?i=806224710"
+  },
+  "The Red Jumpsuit Apparatus, Your Guardian Angel": {
+    "audio": "AudioPreview221/v4/6f/4e/5e/6f4e5e5d-237c-6ba7-9c33-fb39f1252467/mzaf_11987904744006519549.plus.aac.p.m4a",
+    "track": "806224598?i=806224739"
+  },
+  "The Rolling Stones, Can't You Hear Me Knocking": {
+    "audio": "AudioPreview211/v4/52/b4/93/52b49308-8ed6-61dc-d3a8-f25e404fd1c5/mzaf_8823409699242381422.plus.aac.p.m4a",
+    "track": "1440812661?i=1440812679"
+  },
+  "The Rolling Stones, Honky Tonk Women": {
+    "audio": "AudioPreview211/v4/81/b1/33/81b133ef-cb9a-10da-6e51-a64d6108c38f/mzaf_2988773462439004684.plus.aac.p.m4a",
+    "track": "1440764786?i=1440765871"
+  },
+  "The Rolling Stones, Start Me Up": {
+    "audio": "AudioPreview211/v4/53/5b/7c/535b7cf4-5416-fafa-79f5-01f656a4f342/mzaf_7647602677519981591.plus.aac.p.m4a",
+    "track": "1584840337?i=1584840350"
+  },
+  "The Smashing Pumpkins, 1979": {
+    "audio": "AudioPreview211/v4/b5/e7/20/b5e720c8-3fc8-a440-e636-5424059e1d9a/mzaf_15333034011422151287.plus.aac.p.m4a",
+    "track": "1455510683?i=1455510933"
+  },
+  "The Smashing Pumpkins, Bullet with Butterfly Wings": {
+    "audio": "AudioPreview221/v4/c8/9b/9b/c89b9b04-ea6c-48ca-37a8-709936927d63/mzaf_1556825916541932487.plus.aac.p.m4a",
+    "track": "1455510683?i=1455510876"
   }
 }

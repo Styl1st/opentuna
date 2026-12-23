@@ -43,17 +43,23 @@
 
   function listenTo(song: Song) {
     if (playing === song) return stop()
-    onlisten()
+    audio.pause()
     playing = song
     failed = false
     loading = true
-    audio.src = `https://audio-ssl.itunes.apple.com/itunes-assets/${previews[keyOf(song)].audio}`
-    // Changer d'extrait annule le précédent : seule la vraie panne compte.
-    audio.play().catch((cause) => {
-      if (cause.name === 'AbortError') return
-      failed = true
-      loading = false
-    })
+    // Couper le micro et lancer le son fige iOS un instant : l'animation doit être partie avant.
+    // Safari accepte encore la lecture tant qu'on reste sous une seconde après le toucher.
+    setTimeout(() => {
+      if (playing !== song) return
+      onlisten()
+      audio.src = `https://audio-ssl.itunes.apple.com/itunes-assets/${previews[keyOf(song)].audio}`
+      audio.play().catch((cause) => {
+        // Changer d'extrait annule le précédent : seule la vraie panne compte.
+        if (cause.name === 'AbortError') return
+        failed = true
+        loading = false
+      })
+    }, 60)
   }
 
   function stop() {
@@ -118,19 +124,22 @@
                 >
                   {@render cover(song)}
                   <svg viewBox="0 0 24 24" class={{ playing: playing === song }} aria-hidden="true">
-                    {#if playing === song}
+                    {#if playing === song && !loading}
                       <circle class="track" cx="12" cy="12" r="10.5" />
                       <circle
-                        class={{ progress: true, loading }}
+                        class="progress"
                         cx="12"
                         cy="12"
                         r="10.5"
                         pathLength="1"
-                        stroke-dashoffset={loading ? 0.75 : 1 - (duration ? currentTime / duration : 0)}
+                        stroke-dashoffset={1 - (duration ? currentTime / duration : 0)}
                       />
                     {/if}
-                    <path d={playing === song ? 'M7 6h3.5v12H7zM13.5 6H17v12h-3.5z' : 'M8 5.5v13l10.5-6.5z'} />
+                    {#if playing !== song || !loading}
+                      <path d={playing === song ? 'M7 6h3.5v12H7zM13.5 6H17v12h-3.5z' : 'M8 5.5v13l10.5-6.5z'} />
+                    {/if}
                   </svg>
+                  {#if playing === song && loading}<span class="spinner"></span>{/if}
                 </button>
               {:else}
                 <span class="cover">{@render cover(song)}</span>
@@ -342,19 +351,26 @@
     transform-origin: center;
   }
 
-  .loading {
+  /* Un élément HTML et non SVG : Safari le fait tourner même quand la page est occupée. */
+  .spinner {
+    position: absolute;
+    inset: 0.125rem;
+    border: 0.25rem solid rgb(255 255 255 / 0.3);
+    border-top-color: var(--cyan);
+    border-radius: 50%;
+    will-change: transform;
     animation: spin 800ms linear infinite;
   }
 
   @keyframes spin {
     to {
-      transform: rotate(270deg);
+      transform: rotate(1turn);
     }
   }
 
   /* Sans tourner, l'arc clignote : on voit toujours que ça charge. */
   @media (prefers-reduced-motion: reduce) {
-    .loading {
+    .spinner {
       animation: blink 1.6s ease-in-out infinite;
     }
   }
