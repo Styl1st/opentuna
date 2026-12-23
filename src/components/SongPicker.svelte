@@ -16,6 +16,8 @@
   let audio: HTMLAudioElement
   let playing: Song | null = $state.raw(null)
   let failed = $state(false)
+  let currentTime = $state(0)
+  let duration = $state(0)
   let previews = $state.raw<Record<string, { audio: string; track: string }>>({})
   let covers = $state.raw<Record<string, string>>({})
 
@@ -66,7 +68,7 @@
 </script>
 
 <svelte:document onvisibilitychange={() => document.hidden && stop()} />
-<audio bind:this={audio} onended={stop}></audio>
+<audio bind:this={audio} bind:currentTime bind:duration onended={stop}></audio>
 
 <button class="open" onclick={open}>
   {current ? `${current.title}, ${current.artist}` : 'Choisir un morceau'}
@@ -102,7 +104,18 @@
                   aria-label={`${playing === song ? 'Arrêter' : 'Écouter'} l’extrait de ${song.title}`}
                 >
                   {@render cover(song)}
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" class={{ playing: playing === song }} aria-hidden="true">
+                    {#if playing === song}
+                      <circle class="track" cx="12" cy="12" r="10.5" />
+                      <circle
+                        class="progress"
+                        cx="12"
+                        cy="12"
+                        r="10.5"
+                        pathLength="1"
+                        stroke-dashoffset={1 - (duration ? currentTime / duration : 0)}
+                      />
+                    {/if}
                     <path d={playing === song ? 'M7 6h3.5v12H7zM13.5 6H17v12h-3.5z' : 'M8 5.5v13l10.5-6.5z'} />
                   </svg>
                 </button>
@@ -282,6 +295,32 @@
     border-radius: 50%;
     background: rgb(0 0 0 / 0.7);
     fill: var(--white);
+  }
+
+  .playing {
+    inset: 0.125rem;
+    padding: 0;
+  }
+
+  .playing path {
+    transform: scale(0.65);
+    transform-origin: center;
+  }
+
+  circle {
+    fill: none;
+    stroke-width: 2.5;
+  }
+
+  .track {
+    stroke: rgb(255 255 255 / 0.3);
+  }
+
+  .progress {
+    stroke: var(--cyan);
+    stroke-dasharray: 1;
+    transform: rotate(-90deg);
+    transform-origin: center;
   }
 
   .choose {
