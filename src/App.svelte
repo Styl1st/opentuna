@@ -5,6 +5,7 @@
   import StringPicker from './components/StringPicker.svelte'
   import StringView from './components/StringView.svelte'
   import TuningPicker from './components/TuningPicker.svelte'
+  import { introDone } from './lib/intro'
   import { type Listener, listen, microphoneErrorMessage } from './lib/microphone'
   import type { Song } from './lib/songs'
   import { load, save } from './lib/storage'
@@ -103,7 +104,10 @@
     if (!document.hidden) void start()
   }
 
-  if (wanted) void start({ silent: true })
+  // Après l'intro : la demande d'accès au micro la cacherait.
+  void introDone.then(() => {
+    if (wanted) void start({ silent: true })
+  })
 
   function confirmTuned() {
     listener?.chime()

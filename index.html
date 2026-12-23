@@ -14,9 +14,138 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./icon-180.png?v=2" />
+    <style>
+      #intro {
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        overflow: hidden;
+        background: #000;
+        color: #fff;
+        transition: opacity 350ms;
+      }
+      #intro.done {
+        opacity: 0;
+        pointer-events: none;
+      }
+      #intro > * {
+        position: absolute;
+        left: 0;
+        width: 100%;
+        margin: 0;
+      }
+      #intro .glow {
+        width: 106vmax;
+        height: 60vmax;
+        margin: -30vmax -53vmax;
+        opacity: 0;
+        will-change: transform, opacity;
+        animation: glow 900ms 750ms cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+      }
+      #intro .pink {
+        top: 24%;
+        left: 100%;
+        background: radial-gradient(closest-side, #ff3dd4, transparent);
+      }
+      #intro .blue {
+        top: 62%;
+        background: radial-gradient(closest-side, #1ee3ff, transparent);
+      }
+      #intro p {
+        top: calc(50% - 7.5rem);
+        font-family: 'Anybody Variable', system-ui, sans-serif;
+        font-size: clamp(2.25rem, 11vw, 4.5rem);
+        font-weight: 800;
+        font-stretch: 125%;
+        line-height: 1;
+        text-align: center;
+        opacity: 0;
+        animation: name 600ms 850ms cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+      }
+      #intro svg {
+        top: calc(50% - 7.5rem);
+        height: 15rem;
+        overflow: visible;
+        animation: string 250ms backwards;
+      }
+      #intro path {
+        fill: none;
+        stroke: #fff;
+        stroke-width: 6;
+        vector-effect: non-scaling-stroke;
+      }
+      /* Si le chargement dure plus que l'intro, une lumière parcourt la corde. */
+      #intro i {
+        top: calc(50% - 3px);
+        height: 6px;
+        background: linear-gradient(90deg, transparent 30%, #ff3dd4, #1ee3ff, transparent 70%);
+        transform: translateX(-100%);
+        animation: run 1.2s 1.9s ease-in-out infinite;
+      }
+      @keyframes glow {
+        from {
+          opacity: 0;
+          transform: scale(0.3);
+        }
+        to {
+          opacity: 0.92;
+          transform: none;
+        }
+      }
+      @keyframes name {
+        from {
+          opacity: 0;
+          transform: translateY(1.5rem);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @keyframes string {
+        from {
+          opacity: 0;
+        }
+      }
+      @keyframes run {
+        to {
+          transform: translateX(100%);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #intro svg {
+          display: none;
+        }
+        #intro > * {
+          animation-duration: 1ms !important;
+          animation-delay: 0s !important;
+          animation-iteration-count: 1 !important;
+        }
+      }
+    </style>
   </head>
   <body>
     <div id="app"></div>
+    <!-- L'intro : une corde détendue se tend, vibre et allume la scène. src/lib/intro.ts la retire. -->
+    <div id="intro" aria-hidden="true">
+      <div class="glow pink"></div>
+      <div class="glow blue"></div>
+      <p>OpenTuna</p>
+      <svg viewBox="0 0 400 240" preserveAspectRatio="none">
+        <path d="M0 120Q200 120 400 120">
+          <animate
+            attributeName="d"
+            dur="1.8s"
+            fill="freeze"
+            calcMode="spline"
+            keyTimes="0;.2;.42;.47;.53;.59;.65;.71;.77;.83;.89;.95;1"
+            keySplines=".4 0 .6 1;.6 0 .9 .6;.2 .6 .5 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1"
+            values="M0 120Q200 300 400 120;M0 120Q200 320 400 120;M0 120Q200 120 400 120;M0 120Q200 10 400 120;M0 120Q200 210 400 120;M0 120Q200 50 400 120;M0 120Q200 175 400 120;M0 120Q200 78 400 120;M0 120Q200 150 400 120;M0 120Q200 100 400 120;M0 120Q200 132 400 120;M0 120Q200 115 400 120;M0 120Q200 120 400 120"
+          />
+        </path>
+      </svg>
+      <i></i>
+    </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
