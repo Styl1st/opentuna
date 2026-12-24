@@ -1,6 +1,6 @@
 <script lang="ts">
   import { tick } from 'svelte'
-  import { examples } from '../lib/examples'
+  import { examples, type FreeTab, freeTabs, licenceUrls } from '../lib/examples'
   import { inventRiff } from '../lib/riff'
   import type { AlphaTabApi, Track } from '../lib/score'
   import type { Song } from '../lib/songs'
@@ -24,6 +24,7 @@
 
   let files: string[] = $state([])
   let opened = $state('')
+  let credits: FreeTab | undefined = $state.raw()
   let error = $state('')
   let status: 'loading' | 'ready' | 'playing' = $state('loading')
   let tracks: Track[] = $state.raw([])
@@ -39,7 +40,7 @@
     files = await listTabs().catch(() => [])
   }
 
-  async function show(name: string, load: (api: AlphaTabApi) => void) {
+  async function show(name: string, load: (api: AlphaTabApi) => unknown) {
     opened = name
     error = ''
     status = 'loading'
@@ -67,9 +68,9 @@
         void keepAwake(state === 1)
       })
       score.playbackSpeed = speed
-      load(score)
+      await load(score)
     } catch {
-      fail()
+      if (opened === name) fail()
     }
   }
 
@@ -80,8 +81,21 @@
   }
 
   function fail() {
+    const isFile = !credits
     back()
-    error = 'Ce fichier ne s’ouvre pas. Essaie un fichier Guitar Pro (.gp, .gp5, .gpx) ou MusicXML.'
+    error = isFile
+      ? 'Ce fichier ne s’ouvre pas. Essaie un fichier Guitar Pro (.gp, .gp5, .gpx) ou MusicXML.'
+      : 'Le morceau ne se charge pas. Vérifie ta connexion et réessaie.'
+  }
+
+  function openFreeTab(tab: FreeTab) {
+    credits = tab
+    void show(tab.name, async (score) => {
+      const response = await fetch(tab.url)
+      if (!response.ok) throw new Error(response.statusText)
+      const tex = await response.text()
+      if (api === score) score.tex(tex)
+    })
   }
 
   const RIFF = 'Riff inventé'
@@ -128,6 +142,7 @@
     api?.destroy()
     api = undefined
     opened = ''
+    credits = undefined
     tracks = []
     trackTuning = undefined
   }
@@ -159,6 +174,13 @@
   <div class="content" bind:this={scroller}>
     {#if opened}
       <div bind:this={sheet}></div>
+      {#if credits}
+        <p class="credits">
+          {credits.composer}. {credits.credit}, licence
+          <a href={licenceUrls[credits.licence]} target="_blank" rel="noopener">{credits.licence}</a>.
+          <a href={credits.source} target="_blank" rel="noopener">Source : Mutopia</a>
+        </p>
+      {/if}
     {:else}
       {#if error}<p role="alert">{error}</p>{/if}
       <button class="primary" onclick={invent}>Inventer un riff en {tuning.name}</button>
@@ -189,6 +211,18 @@
           {/each}
         </ul>
       {/if}
+
+      <h3>Morceaux libres</h3>
+      <ul>
+        {#each freeTabs as tab (tab.file)}
+          <li>
+            <button class="name" onclick={() => openFreeTab(tab)}>
+              {tab.name}
+              <small>{tab.composer}</small>
+            </button>
+          </li>
+        {/each}
+      </ul>
 
       <h3>Pour essayer</h3>
       <ul>
@@ -372,6 +406,16 @@
     min-height: 3.25rem;
     overflow-wrap: anywhere;
     text-align: left;
+  }
+
+  small {
+    display: block;
+    color: #b3adc0;
+    font-size: 0.875rem;
+  }
+
+  .content .credits {
+    padding-inline: 1rem;
   }
 
   .delete {

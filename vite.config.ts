@@ -11,7 +11,7 @@ function serviceWorker(): Plugin {
     apply: 'build',
     enforce: 'post',
     generateBundle(_options, bundle) {
-      const onDemand = /index\.html$|alphaTab|score-|Bravura|sonivox/
+      const onDemand = /index\.html$|alphaTab|score-|Bravura|sonivox|\.atex$/
       const files = ['./', ...Object.keys(bundle).filter((file) => !onDemand.test(file))]
       const source = readFileSync('src/sw.js', 'utf8')
         .replace('__VERSION__', String(Date.now()))

@@ -24,7 +24,9 @@ Les extraits de 30 secondes sont fournis par l'iTunes Store et lus en direct, ja
 
 ## Tablatures
 
-Le bouton « Tablatures » affiche et joue des fichiers Guitar Pro (.gp, .gp3, .gp4, .gp5, .gpx) et MusicXML : tablature, partition, instruments de synthèse et barre qui suit la lecture. Les fichiers restent sur l'appareil. OpenTuna ne fournit pas de tablatures de morceaux protégés : il propose un lien vers Songsterr, des airs du domaine public (`src/lib/examples.ts`) et des riffs inventés dans l'accordage choisi (`src/lib/riff.ts`).
+Le bouton « Tablatures » affiche et joue des fichiers Guitar Pro (.gp, .gp3, .gp4, .gp5, .gpx) et MusicXML : tablature, partition, instruments de synthèse et barre qui suit la lecture. Les fichiers restent sur l'appareil. OpenTuna ne fournit pas de tablatures de morceaux protégés : il propose un lien vers Songsterr, des morceaux libres, des airs du domaine public (`src/lib/examples.ts`) et des riffs inventés dans l'accordage choisi (`src/lib/riff.ts`).
+
+Les morceaux libres (`src/tabs/`) sont des œuvres du domaine public, transcrites par les contributeurs de [Mutopia](https://www.mutopiaproject.org) puis converties en tablatures par `scripts/mutopia/convert.py`. Ces fichiers gardent leur propre licence, CC0 1.0 ou CC BY-SA 4.0, écrite en tête de chacun avec l'auteur et la source. L'Été, le Caprice n° 24 et Dans l'antre du roi de la montagne ont été adaptés à la guitare. Quand la partition ne donne pas de doigté, il est calculé.
 
 L'affichage et le son viennent d'[alphaTab](https://alphatab.net) (MPL 2.0), avec la police Bravura (OFL) et la banque de sons Sonivox (Apache 2.0).
 

@@ -1,0 +1,74 @@
+[
+  {
+    "file": "beethoven-symphonie-5",
+    "name": "Symphonie n° 5",
+    "composer": "L. van Beethoven",
+    "credit": "Arrangement F. Liszt et J. J. Olson",
+    "licence": "CC0 1.0",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2202"
+  },
+  {
+    "file": "vivaldi-ete",
+    "name": "L’Été",
+    "composer": "A. Vivaldi",
+    "credit": "Gravure anonyme, adaptée à la guitare pour OpenTuna",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=336"
+  },
+  {
+    "file": "grieg-roi-de-la-montagne",
+    "name": "Dans l’antre du roi de la montagne",
+    "composer": "E. Grieg",
+    "credit": "Gravure Coyau, adaptée à la guitare pour OpenTuna",
+    "licence": "CC0 1.0",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1888"
+  },
+  {
+    "file": "paganini-caprice-24",
+    "name": "Caprice n° 24",
+    "composer": "N. Paganini",
+    "credit": "Gravure Samuel Rummel, adaptée à la guitare pour OpenTuna",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2000"
+  },
+  {
+    "file": "bach-bourree",
+    "name": "Bourrée en mi mineur",
+    "composer": "J. S. Bach",
+    "credit": "Gravure Rudy Matela",
+    "licence": "CC0 1.0",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1743"
+  },
+  {
+    "file": "beethoven-lettre-a-elise",
+    "name": "Lettre à Élise",
+    "composer": "L. van Beethoven",
+    "credit": "Arrangement J. J. Olson",
+    "licence": "CC0 1.0",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2059"
+  },
+  {
+    "file": "beethoven-clair-de-lune",
+    "name": "Clair de lune",
+    "composer": "L. van Beethoven",
+    "credit": "Arrangement F. Tárrega et J. J. Olson",
+    "licence": "CC0 1.0",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2101"
+  },
+  {
+    "file": "galilei-saltarello",
+    "name": "Saltarello",
+    "composer": "V. Galilei",
+    "credit": "Transcription E. Akbas et F. Bruni",
+    "licence": "CC0 1.0",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=110"
+  },
+  {
+    "file": "petzold-menuet",
+    "name": "Menuet en sol",
+    "composer": "C. Petzold, longtemps attribué à J. S. Bach",
+    "credit": "Transcription E. Akbas et Y. Kirschhoffer",
+    "licence": "CC0 1.0",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=695"
+  }
+]

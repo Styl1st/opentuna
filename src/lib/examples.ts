@@ -1,3 +1,5 @@
+import index from '../tabs/index.json'
+
 /** Airs du domaine public et exercice écrit pour OpenTuna, au format alphaTex (https://alphatab.net). */
 export const examples = [
   {
@@ -28,3 +30,23 @@ export const examples = [
 (8.6 8.5 8.4).4 (7.6 7.5 7.4).4 (3.6 3.5 3.4).2 | (0.6 0.5 0.4).1`,
   },
 ]
+
+export interface FreeTab {
+  file: string
+  name: string
+  composer: string
+  credit: string
+  licence: string
+  source: string
+  url: string
+}
+
+const urls = import.meta.glob<string>('../tabs/*.atex', { query: '?url', import: 'default', eager: true })
+
+/** Morceaux du domaine public transcrits sous licence libre, produits par scripts/mutopia/convert.py. */
+export const freeTabs: FreeTab[] = index.map((tab) => ({ ...tab, url: urls[`../tabs/${tab.file}.atex`] }))
+
+export const licenceUrls: Record<string, string> = {
+  'CC0 1.0': 'https://creativecommons.org/publicdomain/zero/1.0/deed.fr',
+  'CC BY-SA 4.0': 'https://creativecommons.org/licenses/by-sa/4.0/deed.fr',
+}
